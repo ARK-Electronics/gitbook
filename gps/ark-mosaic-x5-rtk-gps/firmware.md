@@ -49,11 +49,12 @@ Set these on the GPS node, then reboot it. Use [QGroundControl](https://docs.px4
 - Receiver reconfigured after it restarts
 - Bootloader file renamed to `ark_mosaic-x5-gps_canbootloader.bin`
 
-### v1.16 - a4ebf79b - 2025-12-22
+### v1.16.0.1 - a4ebf79b - 2025-12-22
 
 - PPP and DGNSS fix types reported
 - Output rate parameter `SEP_OUT_RATE`, default OnChange
 - Receiver configured 10 s after boot
+- DroneCAN node info reports the version as `1.16.7FFFFFFF`
 
 ### v1.16 - 3c45b562 - 2025-09-26
 
