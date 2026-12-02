@@ -14,6 +14,7 @@
   * [Power and Grounding](knowledge-base/power-and-grounding.md)
   * [Carrier Power Inputs](knowledge-base/carrier-power-inputs.md)
   * [GPS Placement](knowledge-base/gps-placement.md)
+  * [Mounting and Vibration](knowledge-base/mounting-and-vibration.md)
   * [Communication Buses (I2C, SPI)](knowledge-base/communication-buses.md)
   * [Recommended Tools](knowledge-base/recommended-tools.md)
   * [ST-LINK Flashing Guide](knowledge-base/st-link-flashing-guide.md)
