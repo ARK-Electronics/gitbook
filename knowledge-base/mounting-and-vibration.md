@@ -10,7 +10,7 @@ Hard mount the flight controller on every airframe. If vibration is still too hi
 
 ## Hard Mounting
 
-Screw the flight controller or its carrier to the airframe without dampers. When you stack a 4-in-1 ESC with the flight controller, hard mount the ESC as well. The ARK FPV and ARK 4IN1 ESC ship with vibration dampers, and we recommend mounting both boards without them.
+Screw the flight controller or its carrier to the airframe without dampers. When you stack a 4-in-1 ESC with the flight controller, hard mount the ESC as well.
 
 Dampers have a resonance of their own. If the airframe excites it, the flight controller sees more vibration than it would hard mounted. Soft mounting also adds [control latency](https://docs.px4.io/main/en/config_mc/filter_tuning#control-latency). Filter tuning on hard mounted boards repeats well from one vehicle to the next.
 
