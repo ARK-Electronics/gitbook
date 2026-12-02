@@ -20,7 +20,7 @@ Set these on the ARK DIST, then reboot it. Use [QGroundControl](https://docs.px4
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `CANNODE_TERM` | 0 | Set to `1` on the last node of the CAN bus |
+| `CANNODE_TERM` | 0 | Built-in 120 Ω CAN termination. Set to `1` on the last node of the CAN bus |
 | `CANNODE_NODE_ID` | 0 | Fixed node ID (1–125). `0` uses dynamic node allocation |
 | `SENS_AFBR_MODE` | -1 | Measurement mode. `-1` the sensor's default: Long Range on the SR and MR, Extended Long Range on the LR. `0` short range, `1` long range, `2` high speed short range, `3` high speed long range, `4` high precision short range, `5` background suppression short range, `6` extended long range |
 | `SENS_AFBR_PROF` | 0 | SR and MR only. `0` Range: 20 Hz on the SR, 15 Hz on the MR. `1` Fast: 50 Hz on the SR, 25 Hz on the MR, for optical flow and terrain following near the ground; costs a few meters of range in bright light |

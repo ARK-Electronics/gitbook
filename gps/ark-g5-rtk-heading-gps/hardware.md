@@ -15,6 +15,7 @@
 | MCU | STM32F412VGH6 |
 | Buzzer | Yes |
 | Interfaces | Two CAN ([DroneCAN](https://dronecan.github.io/)), receiver UART2 with PPS, receiver USB-C, debug |
+| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
 | Power | 4.6–5.4 V, 360 mA |
 | Dimensions | 48.0 × 40.0 × 15.4 mm without antenna, 55.8 × 43.5 × 51.2 mm with the helical antenna on MAIN |
 | Operating temperature | −20 °C to +70 °C |

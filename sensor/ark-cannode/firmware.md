@@ -94,7 +94,7 @@ These apply to the PX4 DroneCAN firmware. Set them on the CANnode, then reboot i
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| [CANNODE\_TERM](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#CANNODE_TERM) | 0 | Enable the built-in CAN bus termination resistor. Set to `1` only if this device is the last node on the CAN bus |
+| [CANNODE\_TERM](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#CANNODE_TERM) | 0 | Built-in 120 Ω CAN termination. Set to `1` on the last node of the CAN bus |
 | `CANNODE_NODE_ID` | 0 | Fixed node ID (1–125). `0` uses dynamic node allocation |
 | [CANNODE\_PUB\_IMU](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#CANNODE_PUB_IMU) | 0 | Set to `1` to publish `RawIMU` messages from the onboard IMU. PX4 also needs `UAVCAN_SUB_IMU` set to `1` |
 | `CANNODE_PUB_MAG` | 1 | Publish data from a connected magnetometer. External magnetometers are detected at boot |

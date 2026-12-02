@@ -20,7 +20,7 @@ Set these on the ARK Flow LR, then reboot it. Use [QGroundControl](https://docs.
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `CANNODE_TERM` | 0 | Set to `1` on the last node of the CAN bus |
+| `CANNODE_TERM` | 0 | Built-in 120 Ω CAN termination. Set to `1` on the last node of the CAN bus |
 | `CANNODE_NODE_ID` | 0 | Fixed node ID (1–125). `0` uses dynamic node allocation |
 | `CANNODE_PUB_IMU` | 0 | Set to `1` to publish `RawIMU` messages on the CAN bus. PX4 also needs `UAVCAN_SUB_IMU` set to `1` |
 | `SENS_AFBR_MODE` | -1 | Measurement mode. `-1` the sensor's default, Extended Long Range. `0` short range, `1` long range, `2` high speed short range, `3` high speed long range, `4` high precision short range, `5` background suppression short range, `6` extended long range |

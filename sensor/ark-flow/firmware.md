@@ -27,7 +27,7 @@ Set these on the ARK Flow, then reboot it. Use [QGroundControl](https://docs.px4
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `CANNODE_TERM` | 0 | Set to `1` on the last node of the CAN bus |
+| `CANNODE_TERM` | 0 | Built-in 120 Ω CAN termination. Set to `1` on the last node of the CAN bus |
 | `CANNODE_PUB_IMU` | 0 | Set to `1` to publish `RawIMU` messages on the CAN bus. PX4 also needs `UAVCAN_SUB_IMU` set to `1` |
 | `SENS_AFBR_MODE` | 0 | Distance sensor measurement mode. `0` short range, `1` long range, `2` high speed short range, `3` high speed long range |
 | `SENS_AFBR_S_RATE` | 50 | Distance sensor measurement rate in Hz below the switching distance |
