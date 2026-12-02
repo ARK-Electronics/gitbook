@@ -40,6 +40,10 @@ Reference pages covering core concepts for working with ARK products, drone elec
 [gps-placement.md](gps-placement.md)
 {% endcontent-ref %}
 
+{% content-ref url="mounting-and-vibration.md" %}
+[mounting-and-vibration.md](mounting-and-vibration.md)
+{% endcontent-ref %}
+
 {% content-ref url="communication-buses.md" %}
 [communication-buses.md](communication-buses.md)
 {% endcontent-ref %}
