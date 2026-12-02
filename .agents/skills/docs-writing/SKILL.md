@@ -9,19 +9,21 @@ Readers are engineers putting ARK hardware on a vehicle. They open a page to fin
 
 ## Sentences
 
-- **One thought per sentence.** Finish it before the next one starts. A second thought doesn't go in parentheses, after a dash or a semicolon, or in a trailing "which" clause. Give it its own sentence or cut it.
+- **One argument per paragraph.** Hold the subject steady. Join a cause to its effect in one sentence with "and", "so" or "since", and split only when the next thought is separate. A second thought doesn't go in parentheses, after a dash or a semicolon, or in a trailing "which" clause.
+- **Advice, not orders.** A recommendation about the reader's vehicle says "we recommend", "we suggest" or "you're usually better off", since the design is theirs. Commands are for steps in a procedure. Keep the "often", "usually" or "can" that makes a claim true, and state flatly only what is specified or measured. Say when it happens and what it costs the reader.
 - **Whole sentences.** Every sentence has a subject and a verb. Shortness comes from fewer thoughts, never from dropping verbs and articles. A page of clipped fragments reads like notes.
 - **Active voice, present tense, the reader as "you".** Write "Connect the carrier's USB-C port to a computer", not "The USB-C port can be connected to a computer".
-- **The action or fact first, then its condition.** "On a vehicle, power the carrier from the battery input."
+- **In a step, the action or fact first, then its condition.** "On a vehicle, power the carrier from the battery input."
 - **Plain words.** "The radio shows up as a network adapter" beats "the radio enumerates as a CDC-ECM device". Use the exact term when the reader has to type it or search for it.
 - **Names the reader can find.** Call a control, menu entry or tool what the screen calls it. Spell out any abbreviation the page hasn't introduced.
 
-A page goes wrong in two directions: clipped notes, and long chains of clauses.
+A page goes wrong in three directions: clipped notes, flat statements in a row, and long chains of clauses.
 
-| Reads like notes or a chain | Reads like a person |
+| Reads like notes, a spec sheet or a chain | Reads like a person |
 |---|---|
 | Both inputs can stay connected. The higher voltage powers the radio. | You can connect battery and USB-C at the same time, and the carrier runs from whichever is the higher voltage. |
 | `demo.sh [user@host]` | `demo.sh jetson@jetson.local` |
+| Dampers have a resonance of their own. If the airframe excites it, the flight controller sees more vibration than it would hard mounted. | Dampers introduce resonant modes of their own, and dynamic maneuvers that excite those modes often leave you with more vibration than you started with. |
 | The adapter level-translates it from the camera port's `CAMn_PWDN` pin, and the host drivers release it once and never pull it low again, so a camera driver powering down cannot reset the Boson. | The EO sensor and the Boson share the reset on pin 17. ARK's drivers release it once and never pull it low again, so powering down the EO camera does not reset the Boson. |
 
 ## What to Cut
