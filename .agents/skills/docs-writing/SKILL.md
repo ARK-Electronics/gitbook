@@ -9,26 +9,30 @@ Readers are engineers putting ARK hardware on a vehicle. They open a page to fin
 
 ## Sentences
 
-- **One thought per sentence.** Finish it before the next one starts. A second thought doesn't go in parentheses, after a dash or a semicolon, or in a trailing "which" clause. Give it its own sentence or cut it.
+- **One argument per paragraph.** Hold the subject steady. Join a cause to its effect in one sentence with "and", "so" or "since", and split only when the next thought is separate. A second thought doesn't go in parentheses, after a dash or a semicolon, or in a trailing "which" clause.
+- **Advice, not orders.** A recommendation about the reader's vehicle says "we recommend", "we suggest" or "you're usually better off", since the design is theirs. Commands are for steps in a procedure. Use "often", "usually" or "can" where the outcome really varies, and don't soften a claim that holds. Say when it happens and what it costs the reader.
+- **Connect the paragraphs.** Lead-ins such as "Keep in mind that" and "It's also worth" are fine when they tell the reader how the next point relates to the last one.
+- **Say it once.** Drop the clause that repeats its own sentence, as in "directly to the airframe, without dampers". Name the thing again instead of pointing back with "both" or "those".
 - **Whole sentences.** Every sentence has a subject and a verb. Shortness comes from fewer thoughts, never from dropping verbs and articles. A page of clipped fragments reads like notes.
 - **Active voice, present tense, the reader as "you".** Write "Connect the carrier's USB-C port to a computer", not "The USB-C port can be connected to a computer".
-- **The action or fact first, then its condition.** "On a vehicle, power the carrier from the battery input."
+- **In a step, the action or fact first, then its condition.** "On a vehicle, power the carrier from the battery input."
 - **Plain words.** "The radio shows up as a network adapter" beats "the radio enumerates as a CDC-ECM device". Use the exact term when the reader has to type it or search for it.
 - **Names the reader can find.** Call a control, menu entry or tool what the screen calls it. Spell out any abbreviation the page hasn't introduced.
 
-A page goes wrong in two directions: clipped notes, and long chains of clauses.
+A page goes wrong in three directions: clipped notes, flat statements in a row, and long chains of clauses.
 
-| Reads like notes or a chain | Reads like a person |
+| Reads like notes, a spec sheet or a chain | Reads like a person |
 |---|---|
 | Both inputs can stay connected. The higher voltage powers the radio. | You can connect battery and USB-C at the same time, and the carrier runs from whichever is the higher voltage. |
 | `demo.sh [user@host]` | `demo.sh jetson@jetson.local` |
+| Dampers have a resonance of their own. If the airframe excites it, the flight controller sees more vibration than it would hard mounted. | Dampers introduce resonant modes of their own, and dynamic maneuvers that excite those modes make the problem worse. |
 | The adapter level-translates it from the camera port's `CAMn_PWDN` pin, and the host drivers release it once and never pull it low again, so a camera driver powering down cannot reset the Boson. | The EO sensor and the Boson share the reset on pin 17. ARK's drivers release it once and never pull it low again, so powering down the EO camera does not reset the Boson. |
 
 ## What to Cut
 
 - Why the page exists, who it's for, or what it will cover. A page that leaves a topic to another manual can say so in one sentence and link to it.
 - Reassurance, such as "no X required", "works out of the box", "simply", "easily" or "seamless".
-- Intensifiers, such as "single worst", "completely", "significantly" or "perfectly". Give the number instead: "raises the noise floor by 20 dB".
+- Intensifiers on a fact, such as "single worst", "completely", "significantly" or "perfectly". Give the number instead: "raises the noise floor by 20 dB". They are fine on advice, as in "only when absolutely necessary".
 - Failure stories. State the limit and what to do about it. The customer report that prompted a change belongs in the commit message.
 - Whatever the table, command or figure next to the sentence already shows.
 - Internals the reader can't act on, such as how the image builds a driver or which clock pin limits a port's lanes. Keep the constraint and drop the mechanism.
@@ -50,10 +54,11 @@ A page goes wrong in two directions: clipped notes, and long chains of clauses.
 ## Structure
 
 - Open a section with what the thing does or shows. The command or table comes next.
-- Put per-item facts in a table, such as facts per carrier, per port, per mode or per control. A table cell that holds several sentences means the data needs its own table, or a paragraph under the table.
+- Put per-item facts in a table, such as facts per carrier, per port, per mode or per control. An item that belongs in the table goes in a row, not in a sentence under it. A table cell that holds several sentences means the data needs its own table, or a paragraph under the table.
 - Give parallel options parallel sections. USB and UART flashing are two subsections at the same level. Don't put one in the parent's prose and nest the other below it.
 - Show every way to run a tool. If a script works over USB and UART, give the command for each.
 - Write commands as the reader types them, with real defaults. Then say in a sentence what to change for another setup.
+- Put advice and its reasons in a paragraph. Save lists for items the reader looks up, picks from or works through in order.
 - A list holds bare items or whole sentences. A bold label, as in `* **Label:** value`, suits fact lists such as landing bullets.
 - Save hints for what the reader must not miss. Use `warning` for what breaks a setup or exceeds a rating, `danger` for what damages hardware, and `info` for a fact that is easy to overlook. Open the hint with what to do, then give the limit.
 
