@@ -6,28 +6,30 @@ description: >-
 
 # Mounting and Vibration
 
-Hard mount the flight controller on every airframe. If vibration is still too high, reduce it at the source and set up dynamic notch filters. On a large, high-vibration airframe, hard mount an extended range flight controller. Design an isolation system only after you have tried both hard mounting and an extended range flight controller.
+We recommend hard mounting the flight controller on every airframe. If you're still seeing too much vibration, start by reducing it at the source and setting up dynamic notch filters. For larger airframes with high vibration, we recommend hard mounting an extended range flight controller. Isolation systems are best left until you've tried both.
 
 ## Hard Mounting
 
-Screw the flight controller or its carrier to the airframe without dampers. When you stack a 4-in-1 ESC with the flight controller, hard mount the ESC as well.
+We recommend mounting the flight controller or its carrier directly to the airframe, without dampers. If you're stacking it with a 4-in-1 ESC, we suggest hard mounting the ESC too.
 
-Dampers have a resonance of their own. If the airframe excites it, the flight controller sees more vibration than it would hard mounted. Soft mounting also adds [control latency](https://docs.px4.io/main/en/config_mc/filter_tuning#control-latency). Filter tuning on hard mounted boards repeats well from one vehicle to the next.
+Dampers and isolation systems introduce resonant modes of their own, and dynamic maneuvers that excite those modes often leave you with more vibration than you started with. They also make it tricky to carry a tune or a mount design over from one airframe to the next.
 
-Carbon fiber is conductive, so insulate the board from a carbon fiber frame as described in [Power and Grounding](power-and-grounding.md#ground-loops).
+Carbon fiber is conductive, so on a carbon fiber frame we suggest insulating the board as described in [Power and Grounding](power-and-grounding.md#ground-loops).
 
 ## Vibration at the Source
 
-* Balance the props.
-* Tighten the motor mounts.
-* Use stiff arms.
-* Secure the cables.
+Vibration is best fixed at the source, so these are worth checking first:
+
+* Balanced props
+* Tight motor mounts
+* Stiff arms
+* Secured cables
 
 ## Dynamic Notch Filters
 
-Use DShot with serial telemetry or bidirectional DShot, so the notch filters can track motor RPM. DroneCAN ESCs also report RPM. If your ESCs don't report RPM, use the FFT notch.
+We recommend running DShot with serial telemetry or bidirectional DShot so your notch filters can track motor RPM. DroneCAN ESCs report RPM as well. If your ESCs don't, you can use the FFT notch instead.
 
-Some flight controller outputs don't support DShot. Check the output list on your flight controller's product pages before you wire the motors.
+Not every output supports DShot, so it's worth checking the output list on your flight controller's product pages before you wire the motors.
 
 | Autopilot | Filter setup | Vibration in logs |
 |---|---|---|
@@ -36,7 +38,7 @@ Some flight controller outputs don't support DShot. Check the output list on you
 
 ## Extended Range Flight Controllers
 
-A higher range IMU keeps measuring where a ±16 g accelerometer clips. Clipping shows in a PX4 log as a rising `accel_clipping` count in `vehicle_imu_status`, and in an ArduPilot log as rising `Clip` values in the `VIBE` message.
+High vibration can clip a ±16 g accelerometer, and a higher range IMU gives you more headroom. In a PX4 log, clipping shows up as a rising `accel_clipping` count in `vehicle_imu_status`. In an ArduPilot log, look for rising `Clip` values in the `VIBE` message.
 
 | Flight controller | IMU | Accelerometer range |
 |---|---|---|
@@ -50,4 +52,4 @@ The standard ARKV6X and the ARK Pi6X measure up to ±16 g.
 
 ## Isolation Systems
 
-Isolate the whole avionics plate instead of the flight controller alone, because the added mass makes it easier to isolate. Choose the dampers for your airframe's vibration and the weight on the plate. The right stiffness depends on the airframe, so test several durometers in flight.
+If you do end up needing isolation, it's usually easier to isolate the whole avionics plate than the flight controller alone, since the added mass helps. The right damper depends on your airframe's vibration and the weight on the plate, so we suggest ordering a few durometers and finding out in flight which works best.
