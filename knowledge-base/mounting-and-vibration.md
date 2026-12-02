@@ -6,24 +6,19 @@ description: >-
 
 # Mounting and Vibration
 
-We recommend hard mounting the flight controller on every airframe. If you're still seeing too much vibration, start by reducing it at the source and setting up dynamic notch filters. For larger airframes with high vibration, we recommend hard mounting an extended range flight controller. Isolation systems are best left until you've tried both.
+We recommend hard mounting the flight controller on every airframe. If you're still seeing too much vibration, start by reducing it at the source and setting up dynamic notch filters. For larger airframes with high vibration, we recommend hard mounting an extended range flight controller. Isolation systems should only be designed when absolutely necessary.
 
 ## Hard Mounting
 
-We recommend mounting the flight controller or its carrier directly to the airframe, without dampers. If you're stacking it with a 4-in-1 ESC, we suggest hard mounting the ESC too.
+We recommend mounting the flight controller or its carrier directly to the airframe. If you're stacking it with a 4-in-1 ESC we suggest hard mounting the ESC too.
 
-Dampers and isolation systems introduce resonant modes of their own, and dynamic maneuvers that excite those modes often leave you with more vibration than you started with. They also make it tricky to carry a tune or a mount design over from one airframe to the next.
+Dampers and isolation systems introduce resonant modes of their own, and dynamic maneuvers that excite those modes make the problem worse. They also make it tricky to carry a tune or a mount design over from one airframe to the next.
 
-Carbon fiber is conductive, so on a carbon fiber frame we suggest insulating the board as described in [Power and Grounding](power-and-grounding.md#ground-loops).
+Keep in mind that carbon fiber is conductive, so on a carbon fiber frame we suggest insulating the board as described in [Power and Grounding](power-and-grounding.md#ground-loops).
 
 ## Vibration at the Source
 
-Vibration is best fixed at the source, so these are worth checking first:
-
-* Balanced props
-* Tight motor mounts
-* Stiff arms
-* Secured cables
+Vibration is best fixed at the source with balanced props, tight motor mounts, stiff arms and secured cables. It's also worth looking at the plate the flight controller is mounted to, since a thin or poorly supported plate can resonate like a drum and amplify the vibration right where the IMU is.
 
 ## Dynamic Notch Filters
 
@@ -47,8 +42,8 @@ High vibration can clip a ±16 g accelerometer, and a higher range IMU gives you
 | [ARK FPV](../flight-controller/ark-fpv/README.md#variants) | IIM-42653 | ±32 g |
 | [ARK FPV 32X](../flight-controller/ark-fpv/README.md#variants) | LSM6DSV32X | ±32 g |
 | [ARKV6X-RT](../flight-controller/arkv6x-rt/hardware.md#specifications) Rev 1.0 | ICM-45686 and IIM-20670 | ±32 g and ±65.5 g |
-
-The standard ARKV6X and the ARK Pi6X measure up to ±16 g.
+| [ARKV6X](../flight-controller/arkv6x/README.md#variants) | 2× ICM-42688-P and IIM-42652 | ±16 g |
+| [ARK Pi6X](../flight-controller/ark-pi6x-flow/README.md) | 2× ICM-42688-P | ±16 g |
 
 ## Isolation Systems
 
