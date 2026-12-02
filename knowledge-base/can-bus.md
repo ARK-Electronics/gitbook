@@ -40,7 +40,7 @@ Devices are daisy-chained, with two 120-ohm termination resistors at each end of
 
 A CAN bus requires a **120-ohm termination resistor** at each physical end of the bus. Without proper termination, signal reflections corrupt data and cause intermittent communication failures.
 
-Most ARK DroneCAN products have a software-configurable built-in termination resistor controlled by the `CANNODE_TERM` parameter. Only the two devices at the physical ends of the bus should have termination enabled.
+Every ARK DroneCAN GPS and sensor has a built-in 120-ohm termination resistor. It is off by default. On ARK firmware, setting the node's `CANNODE_TERM` parameter to `1` turns it on. AP\_Periph cannot turn it on. The [ARK 12S CAN ESC](../products/electronic-speed-controller/ark-12s-can-esc/firmware.md#node-parameters) uses `CAN_TERM_ENABLE` instead. Only the two devices at the physical ends of the bus should have termination enabled.
 
 {% hint style="info" %}
 **Rule of thumb:** if you measure the resistance between CAN\_H and CAN\_L with everything powered off, you should see approximately 60 ohms (two 120-ohm resistors in parallel).

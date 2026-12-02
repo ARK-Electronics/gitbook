@@ -93,7 +93,7 @@ These apply to the PX4 DroneCAN firmware. Set them on the GPS node, then reboot 
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `CANNODE_TERM` | 0 | Set to `1` if this is the last node on the CAN bus |
+| `CANNODE_TERM` | 0 | Built-in 120 Ω CAN termination. Set to `1` on the last node of the CAN bus |
 | `CANNODE_NODE_ID` | 0 | Static node ID, `1`-`125`. `0` uses dynamic node allocation |
 | `CANNODE_PUB_MAG` | 1 | Publish magnetometer messages on the CAN bus |
 | `CANNODE_PUB_BAR` | 1 | Publish barometer messages on the CAN bus |

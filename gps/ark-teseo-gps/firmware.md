@@ -20,7 +20,7 @@ Set these on the GPS node, then reboot it. Use [QGroundControl](https://docs.px4
 
 | Parameter | Default | Description |
 |-----------|---------|-------------|
-| `CANNODE_TERM` | 0 | Set to `1` on the last node of the CAN bus |
+| `CANNODE_TERM` | 0 | Built-in 120 Ω CAN termination. Set to `1` on the last node of the CAN bus |
 | `CANNODE_NODE_ID` | 0 | Fixed node ID (1–125). `0` uses dynamic node allocation |
 | `CANNODE_PUB_MAG` | 1 | Publish magnetometer data |
 | `CANNODE_PUB_BAR` | 1 | Publish barometer data |

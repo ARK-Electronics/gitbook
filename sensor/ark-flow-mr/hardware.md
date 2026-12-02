@@ -14,8 +14,11 @@
 | IMU | [InvenSense IIM-42653](https://invensense.tdk.com/products/smartindustrial/iim-42653/), 6-axis |
 | MCU | STM32F412VG |
 | CAN | 2× Pixhawk-standard 4-pin JST-GH. ROS 2 through [ros2\_dronecan](https://github.com/ARK-Electronics/ros2_dronecan) |
+| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
 | Debug | Pixhawk-standard 6-pin JST-SH |
 | Power | 5 V, 86 mA average, 90 mA max |
+| Operating temperature | 0 °C to +60 °C |
+| Storage temperature | −25 °C to +85 °C |
 | Dimensions | 3 × 3 × 1.4 cm |
 | Weight | 5 g |
 

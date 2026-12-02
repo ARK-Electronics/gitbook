@@ -14,6 +14,7 @@
 | MCU | STM32F412VGH6 |
 | Buzzer | Yes |
 | Interfaces | Two CAN ([DroneCAN](https://dronecan.github.io/)), I2C and timepulse, debug |
+| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
 | Power | 5 V, 137 mA |
 | Weight | 16 g |
 | Compliance | USA built, NDAA compliant, [Blue Framework listed](https://tyrionprod.servicenowservices.com/gsp?id=framework_list) |
