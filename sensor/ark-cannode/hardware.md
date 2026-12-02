@@ -9,7 +9,7 @@
 | IMU | [InvenSense ICM-42688-P](https://invensense.tdk.com/products/motion-tracking/6-axis/icm-42688-p/), 6-axis |
 | MCU | STM32F412CGU6, 1 MB flash |
 | CAN | 2× Pixhawk-standard 4-pin JST-GH |
-| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
+| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters). AP\_Periph cannot enable it |
 | I2C | Pixhawk-standard 4-pin JST-GH |
 | UART and I2C | Pixhawk-standard basic GPS port, 6-pin JST-GH |
 | SPI | Pixhawk-standard 7-pin JST-GH |

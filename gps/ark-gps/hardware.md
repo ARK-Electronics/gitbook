@@ -13,7 +13,7 @@
 | Safety button | Yes |
 | Buzzer | Yes |
 | Interfaces | 2× [DroneCAN](https://dronecan.github.io/) (Pixhawk-standard 4-pin JST-GH), debug (Pixhawk-standard 6-pin JST-SH) |
-| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
+| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters). AP\_Periph cannot enable it |
 | Power | 5 V, 110 mA average, 117 mA max |
 | Dimensions | 5 × 5 × 1 cm |
 | Weight | 16 g |

@@ -14,7 +14,7 @@
 | Safety button | Yes |
 | Buzzer | Yes |
 | Interfaces | Two CAN ([DroneCAN](https://dronecan.github.io/)), receiver UART2 with PPS, I2C expansion, debug |
-| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
+| CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters). AP\_Periph cannot enable it |
 | Power | 4.7–5.4 V; 144 mA average, 157 mA max |
 | Dimensions | 48.0 × 40.0 × 15.4 mm without antenna, 55.2 × 43.5 × 51.2 mm with antenna |
 | Weight | 13.0 g without antenna, 43.5 g with antenna |
