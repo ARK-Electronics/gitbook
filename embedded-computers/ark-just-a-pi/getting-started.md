@@ -8,6 +8,10 @@ Bundles that include a CM5 ship pre-imaged:
 * **Credentials**: Username `pi`, password `raspberry`, hostname `just-a-pi`
 
 {% hint style="info" %}
+If `raspberry` is rejected, try the password `pi`, since some units shipped with an SD card written from an older image. If neither works, rewrite the card with the current image from the [Flashing Guide](flashing-guide/README.md).
+{% endhint %}
+
+{% hint style="info" %}
 The default password is well known — change it (`passwd`) before putting the device on a network you don't control.
 {% endhint %}
 
