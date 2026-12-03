@@ -6,7 +6,7 @@
 |---------------|-------|
 | Compute module | Raspberry Pi [Compute Module 5](https://www.raspberrypi.com/products/compute-module-5/); [Compute Module 4](https://www.raspberrypi.com/products/compute-module-4/) with the [limits below](#compute-module-4) |
 | Storage | microSD slot for Lite modules (no eMMC); modules with eMMC boot from their eMMC |
-| Ethernet | Built-in switch with two 100 Mbps ports (4-pin JST-GH), both on the Pi's single interface, `eth0` |
+| Ethernet | Built-in switch with two 100 Mbps ports (4-pin JST-GH) |
 | USB | USB-C, dual role, USB 3.0; 4-pin JST-GH, USB 2.0 |
 | Cameras | 2× MIPI CSI, 22-pin 0.5 mm FFC, Raspberry Pi 5 CSI pinout |
 | PCIe | PCIe x1, 16-pin FFC, Raspberry Pi 5 PCIe pinout |
