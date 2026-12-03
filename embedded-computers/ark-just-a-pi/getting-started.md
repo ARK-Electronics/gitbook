@@ -40,7 +40,11 @@ If mDNS is not available on your network, use the Pi's IP address instead.
 
 ### Option 2: Ethernet
 
-Plug either Ethernet port into your network. The Pi requests an address over DHCP. You can use an [ARK Ethernet Adapter](../../accessories/ark-ethernet-adapter/README.md) to get an RJ45 jack.
+ETH1 and ETH2 are two ports of a built-in Ethernet switch, so the Pi sees both of them as one interface, `eth0`.
+
+The Pi requests an address over DHCP, so plug either port into a network with a DHCP server. On a network without one, such as a radio and a flight controller wired straight to the carrier, give `eth0` and each device a static IP address on the same subnet.
+
+You can use an [ARK Ethernet Adapter](../../accessories/ark-ethernet-adapter/README.md) to get an RJ45 jack.
 
 ### Option 3: Serial Debug Console
 
