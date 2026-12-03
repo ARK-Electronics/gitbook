@@ -5,14 +5,14 @@ coverY: 0
 
 # ARK Just A Jetson Modalix Bundle
 
-ARK Just A Jetson carrier, SiMa.ai Modalix SoM, heatsink and fan. Optional NDAA 480GB M.2 NVMe SSD.
+ARK Just A Jetson carrier, NDAA compliant SiMa.ai Modalix SoM, heatsink and fan. Optional NDAA 480GB M.2 NVMe SSD.
 
 <a href="https://arkelectron.com/product/ark-just-a-jetson-modalix-bundle/" class="button primary" data-icon="cart-shopping">Buy</a> <a href="https://github.com/ARK-Electronics/ark-hardware/tree/main/ARK_Just_A_Jetson/model" class="button secondary" data-icon="cube">3D model</a>
 
 The carrier is the same hardware as [ARK Just A Jetson](../ark-just-a-jetson/). This page covers SoM differences only.
 
 {% hint style="info" %}
-The ARK carrier is NDAA. The SoM is SiMa.ai.
+The ARK carrier and the SiMa.ai Modalix SoM are both NDAA compliant.
 {% endhint %}
 
 ## Carrier Hardware

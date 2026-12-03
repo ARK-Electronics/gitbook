@@ -5,6 +5,7 @@ A SiMa.ai SoM, pin-compatible with the NVIDIA Jetson Orin NX/Nano (260-pin SODIM
 * **Performance:** 50 TOPS (BF16/INT8/INT16) at under 10 W, vendor peak rating
 * **Storage:** on-module eMMC, optional M.2 NVMe SSD
 * **Software:** SiMa.ai eLxr with the ARK carrier overlay and the ARK-OS modalix package
+* **Compliance:** NDAA
 
 ## Documentation
 
