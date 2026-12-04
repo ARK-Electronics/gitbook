@@ -4,7 +4,7 @@
 
 Bundles ship ready to use — no flashing required:
 
-* **Jetson**: Latest ARK Jetson image (JetPack 6 / L4T r36) on the NVMe SSD, with [ARK-OS](https://github.com/ARK-Electronics/ARK-OS) pre-installed
+* **Jetson**: Latest ARK Jetson image (JetPack 7 / L4T r39) on the NVMe SSD, with [ARK-OS](https://github.com/ARK-Electronics/ARK-OS) pre-installed
 * **Credentials**: Username `jetson`, password `jetson`, hostname `jetson`
 
 {% hint style="info" %}
