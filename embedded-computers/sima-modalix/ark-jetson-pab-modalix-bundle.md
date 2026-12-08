@@ -19,7 +19,7 @@ This bundle needs the Rev 2 SoM. The Jetson PAB links the SoM to the flight cont
 
 The [ARK Just A Jetson](ark-just-a-jetson-modalix-bundle.md) and [ARK Jetson PAB V3](ark-jetson-pab-v3-modalix-bundle.md) bundles work with Rev 1.
 
-U-Boot identifies the module as `SiMa.ai Modalix SoM 16Gig No HDMI No UART1 Board` and loads `modalix-som_16g_nouart1.dtb` on its own. Leave `fdt_name` alone. The older `modalix-som_16g.dtb` drives the on-module UART switch the other way and takes UART1 off the carrier.
+U-Boot identifies the module as `SiMa.ai Modalix SoM 16Gig No UART1 Board` and loads the matching No-UART1 device tree on its own. Leave `fdt_name` unset. The older `modalix-som_16g.dtb` drives the on-module UART switch the other way and takes UART1 off the carrier.
 
 ## Carrier Hardware
 
@@ -33,17 +33,31 @@ Use the PAB [Hardware Reference](../../flight-controller/jetson-pabs/ark-jetson-
 
 Do not use NVIDIA SDK Manager or L4T. The SoM boots from built-in eMMC; an NVMe SSD is not required.
 
-1. Apply the ARK carrier overlay to the running eLxr image from a checkout of [ark-meta-simaai](https://github.com/ARK-Electronics/ark-meta-simaai). The host needs `device-tree-compiler`.
+This bundle runs SiMa.ai eLxr 3.0.1 (Debian 13). Ethernet works on stock eLxr, so everything below runs over SSH from a Debian or Ubuntu host. The host needs [sima-cli](https://developer.sima.ai/) 2.1.21 or newer and `device-tree-compiler`.
+
+1. If the SoM is on an earlier 3.0 release, update it from the host. Leave off `--yes`: when `sima-cli` flags the overlay, `--yes` resets it and removes installed software such as ARK-OS.
+
+   ```bash
+   sima-cli update --ip <ip> -v 3.0.1
+   ```
+
+   A SoM on SiMa 2.1.x needs 2.1.3 and a netboot to 3.0 first — see the [ark-meta-simaai README](https://github.com/ARK-Electronics/ark-meta-simaai#sima-release).
+2. Apply the ARK carrier overlay from a checkout of [ark-meta-simaai](https://github.com/ARK-Electronics/ark-meta-simaai):
 
    ```bash
    git clone https://github.com/ARK-Electronics/ark-meta-simaai
    cd ark-meta-simaai
+   ssh-keygen -R <ip>
    ./provision.sh PAB sima@<ip>
    ```
 
-   After the reboot, `cat /proc/device-tree/model` reports `ARK Jetson PAB with SiMa Modalix SoM`, and `cat /etc/ark_modalix` reports which overlay the board carries.
-2. Install the ARK-OS `modalix` package — see [ARK-OS](ark-jetson-pab-modalix-bundle.md#ark-os).
-3. ML tooling — [SiMa.ai Palette](https://developer.sima.ai/) and [SiMa.ai hardware docs](https://developer.sima.ai/hardware).
+   After the reboot, `cat /proc/device-tree/model` reports `ARK Jetson PAB with SiMa Modalix SoM`.
+3. Install ARK-OS — see [ARK-OS](ark-jetson-pab-modalix-bundle.md#ark-os).
+4. ML tooling — [SiMa.ai Palette](https://developer.sima.ai/) and [SiMa.ai hardware docs](https://developer.sima.ai/hardware).
+
+{% hint style="warning" %}
+**Provision again after every `sima-cli update`.** eLxr 3.0 has two boot slots, and an update boots the other slot with a stock boot partition, so the overlay is gone. The SSH host key changes too: run `ssh-keygen -R <ip>` before `./provision.sh`. Check `/proc/device-tree/model` to see whether the overlay is loaded.
+{% endhint %}
 
 SiMa eLxr default login: user `sima`, password `edgeai`, hostname `modalix`. ARK-OS services run as `sima`.
 
@@ -53,6 +67,7 @@ SiMa eLxr default login: user `sima`, password `edgeai`, hostname `modalix`. ARK
 | --------- | ------------- |
 | UART1 | Works. SoM UART1 (`/dev/ttyS0`) is flight controller Telem2. See [Flight Controller](ark-jetson-pab-modalix-bundle.md#flight-controller). |
 | Flight controller USB | Works (`/dev/ttyACM0`) while no cable is plugged into the Micro USB port |
+| Ethernet | Gigabit. Works on stock eLxr; the overlay is not needed for Ethernet. |
 | Cameras | All four CSI inputs work as 2-lane ports. Verified with four IMX219 cameras at 1920×1080 (`/dev/video0` to `/dev/video3`). |
 | Mini DisplayPort | No output. The connector is wired for Jetson DisplayPort, and ARK-sold Modalix SoMs do not include HDMI. |
 | M.2 Key M | NVMe works |
@@ -70,16 +85,30 @@ Do not install the Jetson Wi-Fi 6E / Remote ID M.2 option — M.2 Key E has no P
 | USB | `/dev/ttyACM0` | USB |
 | Serial | `/dev/ttyS0` | Telem2 |
 
+MAVLink works in both directions over both paths. This was tested on eLxr 3.0.1 with PX4 on an ARK flight controller: the flight controller's HEARTBEAT arrives, and a request for `AUTOPILOT_VERSION` is answered.
+
 The PAB [Autopilot Connections](../../flight-controller/jetson-pabs/ark-jetson-pab-carrier/autopilot-connections/) page uses the Jetson path `/dev/ttyTHS1` for Telem2. On Modalix it is `/dev/ttyS0`.
+
+### USB
 
 For the flight controller's USB to enumerate, VBUS\_SENSE must be driven high. The ARK overlay does this at boot. The USB connection is muxed with the Micro USB port: while a Micro USB cable is connected, the flight controller is disconnected from the SoM. Unplug it and reboot.
 
-PX4 leaves Telem2 off by default. To run MAVLink on it, set [MAV\_1\_CONFIG](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#MAV_1_CONFIG) to TELEM2 (102) and flow control off ([MAV\_1\_FLOW\_CTRL](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#MAV_1_FLOW_CTRL) = 0).
+ARK-OS's `mavlink-router` uses the USB path.
+
+### Serial
+
+PX4 leaves Telem2 off by default. To run MAVLink on it, set:
+
+| Parameter | Value |
+| --------- | ----- |
+| [MAV\_1\_CONFIG](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#MAV_1_CONFIG) | TELEM2 (102) |
+| [MAV\_1\_MODE](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#MAV_1_MODE) | Onboard (2) |
+| [SER\_TEL2\_BAUD](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#SER_TEL2_BAUD) | 921600 |
+
+Then open `/dev/ttyS0` at 921600 on the SoM.
 
 {% hint style="warning" %}
-**Telem2 traffic during boot.** Stock SiMa U-Boot uses UART1 as its console. If the flight controller transmits on Telem2 while the SoM boots, U-Boot treats the bytes as a keypress and stops autoboot. A Ctrl-C byte (`0x03`), which MAVLink sends, also aborts the boot script, so Linux never starts.
-
-This is a SiMa.ai software bug, fixed in SiMa.ai's 3.0 release. Until then, the PAB image built from ark-meta-simaai patches U-Boot to ignore console input during boot (see [Recovery](ark-jetson-pab-modalix-bundle.md#recovery)). The overlay installed by `provision.sh` does not change U-Boot. On a SoM with stock U-Boot, keep Telem2 silent: do not run MAVLink or XRCE-DDS on it.
+**Telem2 traffic during boot on older SiMa releases.** U-Boot in SiMa releases before eLxr 3.0 treats bytes arriving on UART1 as a keypress and stops autoboot, so a flight controller transmitting on Telem2 keeps Linux from starting. SiMa.ai fixed this in eLxr 3.0. Run 3.0.1; on an older release, keep Telem2 silent while the SoM boots.
 {% endhint %}
 
 Flight-controller CAN, PWM, GPS, and the rest of the avionics connectors are on the flight controller and are unchanged.
@@ -92,12 +121,15 @@ Do not use the Jetson Micro USB gadget login (`jetson` / `192.168.55.1`). The So
 
 ## Recovery
 
-If the eMMC image is unbootable, or to install the U-Boot fix for Telem2, build and flash the PAB image from [ark-meta-simaai](https://github.com/ARK-Electronics/ark-meta-simaai). The build needs about 80 GB of disk. `--netboot` drives `sima-cli` over TFTP. There is no NVIDIA Force Recovery mode on this SoM.
+eLxr 3.0 keeps two boot slots. After an update, the slot that is not running holds the previous release as a fallback.
+
+To reflash eLxr, use SiMa's netboot through `scripts/flash_netboot.sh` in [ark-meta-simaai](https://github.com/ARK-Electronics/ark-meta-simaai). The Rev 2 SoM has no console to stop U-Boot by hand, so set `DEVKIT_IP` to the board's address: `sima-cli` then reboots the board into netboot over SSH and flashes it. Afterwards, update to 3.0.1 and provision the overlay again. There is no NVIDIA Force Recovery mode on this SoM.
 
 ```bash
-SETUP_INSTALL_DEPS=1 ./setup.sh
-./build.sh PAB
-./flash.sh PAB --netboot
+DEVKIT_IP=<ip> ./scripts/flash_netboot.sh
+sima-cli update --ip <ip> -v 3.0.1
+ssh-keygen -R <ip>
+./provision.sh PAB sima@<ip>
 ```
 
 ## Storage
@@ -106,18 +138,13 @@ Boots from on-module eMMC. M.2 Key M NVMe is optional extra storage.
 
 ## ARK-OS
 
-ARK-OS is a Debian package, not a full OS image. Flash eLxr first, then install the `modalix` platform on the board (user `sima` must exist):
+ARK-OS is a Debian package, not a full OS image. Install the `modalix` platform, not the `jetson` package.
 
-```bash
-curl -fSLO https://github.com/ARK-Electronics/ARK-OS/releases/download/v1.3.0/ark-os-modalix-bookworm_1.3.0_arm64.deb
-sudo apt-get install -y ./ark-os-modalix-bookworm_1.3.0_arm64.deb
-```
+{% hint style="info" %}
+The published package, `ark-os-modalix-bookworm`, is built for Debian 12 (SiMa 2.1.x). SiMa eLxr 3.0 is Debian 13, and a Debian 13 build is not published yet. Check the [ARK-OS releases](https://github.com/ARK-Electronics/ARK-OS/releases) before installing.
+{% endhint %}
 
-Use `apt-get install`, not `dpkg -i` — the package has dependencies (nginx, gstreamer) that only apt resolves.
-
-The package is named `bookworm` while eLxr 12 reports its own codename, `aria`. They are ABI-compatible; the bookworm build is the one to install.
-
-Do not install the `jetson` package.
+Use `apt-get install`, not `dpkg -i` — the package has dependencies (nginx, gstreamer) that only apt resolves. ARK-OS stays installed across `sima-cli update` as long as the overlay is not reset.
 
 ARK-UI is at [http://modalix.local](http://modalix.local) (or the board's IP). Do not use `jetson.local` or USB gadget networking.
 
@@ -127,7 +154,7 @@ Compared with [ARK-OS](../../ark-os/) on Jetson:
 * No `jetson-can` (no SoM CAN)
 * No `rid-transmitter`
 * FMU reset / VBUS GPIO helpers are no-ops until mapped
-* mavlink-router can use the USB flight-controller path
+* mavlink-router uses the USB flight-controller path
 
 {% content-ref url="../../ark-os/" %}
 [ark-os](../../ark-os/)
@@ -150,5 +177,5 @@ Modalix has higher TOPS per watt than Orin Nano Super and Orin NX Super at those
 * [SiMa.ai MLSoC Family](https://sima.ai/mlsoc-family/)
 * [SiMa.ai Developer Center (Palette)](https://developer.sima.ai/)
 * [SiMa.ai Hardware Docs](https://developer.sima.ai/hardware)
-* [ark-meta-simaai](https://github.com/ARK-Electronics/ark-meta-simaai) — ARK carrier device tree and flash tooling
+* [ark-meta-simaai](https://github.com/ARK-Electronics/ark-meta-simaai) — ARK carrier device tree, provisioning and netboot scripts
 * [ARK-OS](https://github.com/ARK-Electronics/ARK-OS) — `modalix` platform package
