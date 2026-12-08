@@ -12,7 +12,12 @@ The ARK carrier and the SiMa.ai Modalix SoM are both NDAA compliant.
 
 ## Modalix Rev 2 SoM
 
-The Rev 2 SoM has no on-module USB-to-serial console. Its UART1 goes to the carrier instead, and on the Jetson PAB that is **Telem2** on the flight controller.
+This bundle needs the Rev 2 SoM. The Jetson PAB links the SoM to the flight controller over UART1 (**Telem2**) and USB0, and Rev 2 changes both:
+
+* **UART1** is brought out to the SO-DIMM connector. Rev 1 does not bring it out, so a Rev 1 SoM cannot reach the flight controller over UART on this carrier.
+* **USB0** is wired to match the Jetson pinout.
+
+The [ARK Just A Jetson](ark-just-a-jetson-modalix-bundle.md) and [ARK Jetson PAB V3](ark-jetson-pab-v3-modalix-bundle.md) bundles work with Rev 1.
 
 U-Boot identifies the module as `SiMa.ai Modalix SoM 16Gig No HDMI No UART1 Board` and loads `modalix-som_16g_nouart1.dtb` on its own. Leave `fdt_name` alone. The older `modalix-som_16g.dtb` drives the on-module UART switch the other way and takes UART1 off the carrier.
 
@@ -74,7 +79,7 @@ PX4 leaves Telem2 off by default. To run MAVLink on it, set [MAV\_1\_CONFIG](htt
 {% hint style="warning" %}
 **Telem2 traffic during boot.** Stock SiMa U-Boot uses UART1 as its console. If the flight controller transmits on Telem2 while the SoM boots, U-Boot treats the bytes as a keypress and stops autoboot. A Ctrl-C byte (`0x03`), which MAVLink sends, also aborts the boot script, so Linux never starts.
 
-The PAB image built from ark-meta-simaai patches U-Boot to ignore console input during boot (see [Recovery](ark-jetson-pab-modalix-bundle.md#recovery)). The overlay installed by `provision.sh` does not change U-Boot. On a SoM with stock U-Boot, keep Telem2 silent: do not run MAVLink or XRCE-DDS on it.
+This is a SiMa.ai software bug, fixed in SiMa.ai's 3.0 release. Until then, the PAB image built from ark-meta-simaai patches U-Boot to ignore console input during boot (see [Recovery](ark-jetson-pab-modalix-bundle.md#recovery)). The overlay installed by `provision.sh` does not change U-Boot. On a SoM with stock U-Boot, keep Telem2 silent: do not run MAVLink or XRCE-DDS on it.
 {% endhint %}
 
 Flight-controller CAN, PWM, GPS, and the rest of the avionics connectors are on the flight controller and are unchanged.
