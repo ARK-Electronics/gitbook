@@ -12,7 +12,7 @@
 | Barometer | [Bosch BMP390](https://www.bosch-sensortec.com/en/products/environmental-sensors/pressure-sensors/bmp390) |
 | Magnetometer | [Bosch BMM150](https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bmm150-ds001.pdf) |
 | Memory | FRAM |
-| PWM outputs | 8 FMU outputs, DShot on 1–6. A carrier with PX4IO adds 8 PWM outputs |
+| PWM outputs | 8 FMU outputs, DShot on 1–6. A carrier with PX4IO adds an additional 8 PWM outputs |
 | Form factor | [Pixhawk Autopilot Bus (PAB)](https://github.com/pixhawk/Pixhawk-Standards/blob/master/DS-010%20Pixhawk%20Autopilot%20Bus%20Standard.pdf) |
 | Heater | 1 W. Keeps sensors warm in extreme conditions |
 | Storage | MicroSD slot |
@@ -54,7 +54,7 @@ All wiring connectors — GPS, TELEM, CAN, PWM, and the rest — are broken out 
 
 ## PWM Outputs
 
-Each output is 3.3 V logic. At 8 mA per pin it holds above 2.9 V high and below 0.4 V low. The [ARK PAB Carrier](../ark-pixhawk-autopilot-bus-carrier/hardware.md#pwm-outputs) adds a 220 Ω series resistor on each output.
+Each output is 3.3 V logic, rated for 8 mA per pin. The [ARK PAB Carrier](../ark-pixhawk-autopilot-bus-carrier/hardware.md#pwm-outputs) adds a 220 Ω series resistor on each output.
 
 ## Datasheet
 
