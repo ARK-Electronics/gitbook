@@ -153,7 +153,8 @@ Compared with [ARK-OS](../../ark-os/) on Jetson:
 * No `jtop` / jetson-stats
 * No `jetson-can` (no SoM CAN)
 * No `rid-transmitter`
-* FMU reset / VBUS GPIO helpers are no-ops until mapped
+* FMU reset helpers (`reset_fmu_fast.py`, `reset_fmu_wait_bl.py`) fail with a busy-line error: the PAB overlay holds `FMU_RST_REQ` low
+* VBUS helpers do nothing, because the overlay already holds VBUS\_SENSE high
 * mavlink-router uses the USB flight-controller path
 
 {% content-ref url="../../ark-os/" %}
