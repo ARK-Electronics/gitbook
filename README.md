@@ -62,4 +62,4 @@ Webshop
 
 {% embed url="https://www.linkedin.com/company/ark-electronics-llc" %}
 
-[https://x.com/ARK\_Electr0nics](https://x.com/ARK_Electr0nics)
+[https://x.com/ARKElectronics](https://x.com/ARKElectronics)
