@@ -4,6 +4,8 @@ The ARK 12S CAN ESC runs ARK32 with a DroneCAN interface. The build target is `A
 
 Two images live in flash: a bootloader at the start of flash and the application above it. The bootloader is what makes updates over CAN possible, so leave it in place unless you are deliberately recovering a board.
 
+The application carries the matching bootloader and installs it after its first software reset when the one on the chip is older, such as the reset at the end of a CAN update. An update from ARK32 32.2 or earlier therefore ends with one extra reset while the ESC installs bootloader V20.
+
 {% hint style="warning" %}
 Remove the propeller before powering the ESC on the bench. Several of the procedures below power the motor stage.
 {% endhint %}
