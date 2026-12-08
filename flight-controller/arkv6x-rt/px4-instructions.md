@@ -8,21 +8,42 @@ To build, flash or recover the firmware, see [Firmware](firmware.md).
 
 ## Hardware Type
 
-Rev 1.0 reports hardware type `ARKV6XRT000`. `init/rc.board_sensors` starts the internal IMUs only for that type:
+The board reports its revision as a hardware type. `ver all` prints it in the PX4 console.
+
+| Revision | Hardware type |
+| -------- | ------------- |
+| Rev 2.0 (shipping) | `ARKV6XRT001` |
+| Rev 1.0 | `ARKV6XRT000` |
+
+`init/rc.board_sensors` starts the internal sensors by hardware type. With [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246), Rev 2.0 starts three LSM6DSV32X IMUs and the BMP390 on I2C3:
+
+```sh
+lsm6dsv -R 6 -b 1 -s start
+lsm6dsv -R 2 -b 2 -s start
+lsm6dsv -R 1 -b 3 -s start
+bmp388 -I -b 3 start
+```
+
+Rev 1.0 starts its three IMUs and the BMP390 on I2C2:
 
 ```sh
 icm45686 -R 6 -b 1 -s start
 lsm6dsv -R 1 -b 3 -s -T 80 start
 iim20670 -R 2 -b 2 -s start
+bmp388 -I -b 2 start
 ```
 
-The IIS2MDC starts on I2C3, and the BMP390 starts on I2C2 (`bmp388 -I -b 2 start`), for every hardware type.
+The IIS2MDC starts on I2C3 on both revisions.
 
-Rev 2.0 has different IMUs: three LSM6DSV32X parts, on SPI1, SPI2, and SPI3, in place of the ICM-45686, IIM-20670, and LSM6DSV80X. It also sets the FMUM hardware revision to 1 and moves the BMP390 to I2C3. A firmware build that only matches `ARKV6XRT000` prints `unsupported FMU hwtype, internal IMUs not started` on that board, and it still looks for the barometer on I2C2. The `lsm6dsv` driver recognizes the LSM6DSV32X, and the board's SPI table declares an LSM6DSV on SPI3, so the SPI3 part can be started by hand. SPI1 and SPI2 are declared as the ICM-45686 and IIM-20670, so those two LSM6DSV32X parts can't start until the board configuration changes.
+PX4 `main` doesn't have #30246 yet. On a Rev 2.0 board, a `main` build prints `unsupported FMU hwtype, internal IMUs not started` and looks for the barometer on I2C2. See [Firmware](firmware.md) for building with Rev 2.0 support.
 
 ## IMUs
 
-These rates are for Rev 1.0. Rev 2.0 fits three LSM6DSV32X IMUs instead, and the startup script above does not start them.
+### Rev 2.0
+
+Rev 2.0 has an ST LSM6DSV32X on each of SPI1, SPI2, and SPI3, at ±32 g / ±4000 dps. With #30246, the SPI1 part starts first, and `CAL_ACC0_PRIO` / `CAL_GYRO0_PRIO` are seeded on it, so it is the primary.
+
+### Rev 1.0
 
 On Rev 1.0, each IMU runs at the widest full scale of the channel it publishes, with light on-chip filtering. PX4 filters downstream. The LSM6DSV80X accelerometer keeps its LPF2 at ODR/10 (768 Hz) as an anti-alias filter, and the IIM-20670 gyro low-pass can't be set wider than 60 Hz (see below).
 
@@ -42,7 +63,7 @@ The LSM6DSV80X publishes its ±16 g accelerometer. The ±80 g element stays powe
 
 ## Heater
 
-On Rev 1.0 (`ARKV6XRT000`), the heater is closed-loop on the ICM-45686 die temperature: the board defaults set `HEATER1_SENS_ID` to that sensor (`3407882`). Other hardware types keep the driver default, 0. The pad warms the whole board. The parameter only selects which die is the feedback.
+The heater is closed-loop on the die temperature of the SPI1 IMU. The board defaults set `HEATER1_SENS_ID` to that sensor: the LSM6DSV32X (`1245194`) on Rev 2.0, and the ICM-45686 (`3407882`) on Rev 1.0. The pad warms the whole board. The parameter only selects which die is the feedback.
 
 Run the accelerometer calibration after the heater reaches its setpoint. `heater status` prints the sensor temperature and the set temperature. Wait until they are within 2.5 °C, or until `listener heater_status` shows `temperature_target_met` as true.
 

@@ -7,7 +7,20 @@ The board ships with PX4. Source and the build target live in [boards/ark/fmu-v6
 | PX4 | `ark_fmu-v6xrt_default` |
 | PX4 bootloader | `ark_fmu-v6xrt_bootloader` |
 
-Rev 2.0 needs a build that recognizes FMUM revision 1. See [Hardware Type](px4-instructions.md#hardware-type).
+{% hint style="warning" %}
+**Rev 2.0 isn't in PX4 `main` yet.** ARK ships Rev 2.0. A `main` build starts no IMUs on it and looks for the barometer on the wrong bus. Rev 2.0 support is in [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246). Until it merges, build from that pull request:
+
+```sh
+git clone --recursive https://github.com/PX4/PX4-Autopilot.git
+cd PX4-Autopilot
+git fetch origin pull/30246/head:ark-v6xrt-rev2
+git checkout ark-v6xrt-rev2
+git submodule update --init --recursive
+make ark_fmu-v6xrt_default
+```
+
+Rev 1.0 boards run PX4 `main`. To check which revision you have, see [Hardware Type](px4-instructions.md#hardware-type).
+{% endhint %}
 
 ## Flashing Firmware
 
