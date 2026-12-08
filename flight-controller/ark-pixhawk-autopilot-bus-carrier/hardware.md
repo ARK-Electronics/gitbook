@@ -48,6 +48,10 @@ There are two LEDs on the ARK PAB:
 | Red | Ethernet power |
 | Green | Ethernet activity |
 
+## PWM Outputs
+
+Each of the eight PWM outputs passes through a 220 Ω series resistor and an ESD protection diode between the flight controller module and the PWM connector. The resistor limits an output to 15 mA into a short, and it sets the current into a load such as an optocoupler LED: an LED with a 1.2 V forward voltage draws about 8 mA. Drive strength and DShot support depend on the module, and the ARKV6X's are in its [hardware reference](../arkv6x/hardware.md#pwm-outputs).
+
 ## Power
 
 | Input or rail | Rating |
