@@ -47,14 +47,12 @@ For ST-LINK setup, udev rules, and command line invocations, see the [ST-LINK Fl
 
 PX4 flashes DroneCAN nodes automatically at boot. This is the least equipment intensive method — it needs nothing beyond the flight controller and its SD card.
 
-{% hint style="danger" %}
-**Disable the actuator outputs before flashing.** An ESC that is receiving actuator commands will not accept firmware. A zero throttle command still counts — idle is not the same as no command, and an ESC sitting at zero input will silently stay on its old firmware.
+{% hint style="info" %}
+Keep the vehicle disarmed during the update. The ESC refuses firmware while its motor is spinning or a throttle above zero is commanded. A disarmed flight controller sends zero throttle, so the ESC outputs can stay assigned.
 {% endhint %}
 
-1. **Disable the ESC outputs.** Either unassign the DroneCAN ESC outputs under _Vehicle Setup > Actuators_, or set [UAVCAN\_ENABLE](https://docs.px4.io/main/en/advanced_config/parameter_reference.html#UAVCAN_ENABLE) to `2`, which keeps dynamic node allocation and firmware update working without driving ESC outputs.
-2. Copy the firmware binary to the root of the flight controller's SD card.
-3. Power cycle the vehicle and wait for the update to finish.
-4. **Restore the outputs.** Set `UAVCAN_ENABLE` back to `3` and re-assign the actuator outputs.
+1. Copy the firmware binary to the root of the flight controller's SD card.
+2. Power cycle the vehicle and wait for the update to finish.
 
 On boot PX4 reads the board ID from the metadata block embedded in the binary, moves the file to `/fs/microsd/ufw/`, and deletes it from the SD card root. The file name does not matter — only the embedded metadata is used to match the file to the node.
 
@@ -74,7 +72,7 @@ For remote or scripted updates, upload to `/fs/microsd/ufw_staging/` instead. PX
 
 Work through these in order:
 
-* ESC outputs are still enabled and the ESC is receiving commands — the most common cause.
+* The vehicle is armed, so the ESC is receiving throttle commands.
 * No SD card in the flight controller, or the binary was left in `/fs/microsd/ufw/` from a previous update at the same version.
 * `UAVCAN_ENABLE` is `0` or `1`, so the node is never allocated an ID.
 
@@ -90,7 +88,7 @@ Use this when the ESC is not connected to a PX4 flight controller, or when you w
 Upload the firmware binary to the node — see the [DroneCAN GUI Tool Guide](../../../knowledge-base/dronecan-gui-tool-guide.md) for connection and upload steps.
 
 {% hint style="warning" %}
-If a flight controller is on the same bus acting as the allocation server, disable its ESC outputs first. The ESC will not accept firmware while it is being commanded, whichever tool is doing the flashing.
+If a flight controller is on the same bus acting as the allocation server, keep it disarmed. The ESC refuses firmware while a throttle above zero is commanded, whichever tool is doing the flashing.
 {% endhint %}
 
 {% hint style="warning" %}
