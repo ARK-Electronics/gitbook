@@ -64,6 +64,7 @@
       * [Wi-Fi Setup](embedded-computers/ark-just-a-pi/flashing-guide/wi-fi-setup.md)
       * [SSH](embedded-computers/ark-just-a-pi/flashing-guide/ssh.md)
   * [SiMa.ai Modalix](embedded-computers/sima-modalix/README.md)
+    * [ARK Jetson PAB Modalix Bundle](embedded-computers/sima-modalix/ark-jetson-pab-modalix-bundle.md)
     * [ARK Jetson PAB V3 Modalix Bundle](embedded-computers/sima-modalix/ark-jetson-pab-v3-modalix-bundle.md)
     * [ARK Just A Jetson Modalix Bundle](embedded-computers/sima-modalix/ark-just-a-jetson-modalix-bundle.md)
 * [Flight Controllers](flight-controller/README.md)
