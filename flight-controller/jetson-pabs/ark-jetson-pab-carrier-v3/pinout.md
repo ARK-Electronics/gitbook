@@ -84,7 +84,7 @@ Pre-crimped wires [0797581019](https://www.digikey.com/en/products/detail/molex/
 | 13         | VDD\_5V\_PERIPH            | 5.0V (1.5A) |
 | 14         | GND                        | GND         |
 | 15         | VDD\_5V\_SBUS\_RC          | 5.0V        |
-| 16         | GND                        | GND         |
+| 16         | IO\_SBUS\_OUTPUT\_EXT      | 3.3V        |
 | 17         | GND                        | GND         |
 | 18         | UART8\_TX\_GPS2\_EXT       | 3.3V        |
 | 19         | I2C2\_SCL\_BASE\_GPS2\_EXT | 3.3V        |
@@ -147,16 +147,18 @@ Mating cable [05-30-D-0304-A-4-06-4-T](https://www.digikey.com/en/products/detai
 | 29         | VDD\_5V\_PERIPH\_nEN    | 3.3V        |
 | 30         | GND                     | GND         |
 
-### **Fan - 4 Pin** [PicoBlade 53047](https://www.molex.com/en-us/part-list/53047)
+### **Fan - 4 Pin** PicoBlade [53398](https://www.molex.com/en-us/part-list/53398) and [53261](https://www.molex.com/en-us/part-list/53261)
 
 Mating plug [0510210400](https://www.digikey.com/en/products/detail/molex/0510210400/242844)
 
-| Pin Number | Signal Name     | Voltage |
-| ---------- | --------------- | ------- |
-| 1          | GND             | GND     |
-| 2          | VDD\_5V\_PERIPH | 5.0V    |
-| 3          | FAN\_TACH\_CON  | 5.0V    |
-| 4          | FAN\_PWM\_Q\*   | 5.0V    |
+| Pin Number | Signal Name    | Voltage      |
+| ---------- | -------------- | ------------ |
+| 1          | GND            | GND          |
+| 2          | VDD\_5V\_IN    | 5.0V (500mA) |
+| 3          | FAN\_TACH\_CON | 5.0V         |
+| 4          | FAN\_PWM\_Q\*  | 5.0V         |
+
+The carrier has two fan headers wired in parallel, a vertical one and a right-angle one, and they share the 500 mA fuse on pin 2. Pin 2 comes from the power inputs on Rev 3.0 boards, so the fan has power whether or not the flight controller enables `VDD_5V_PERIPH`. On earlier revisions, pin 2 is `VDD_5V_PERIPH`.
 
 Power 1–3 are ideal-diode ORed; see [Carrier Power Inputs](../../../knowledge-base/carrier-power-inputs.md) for load sharing.
 
