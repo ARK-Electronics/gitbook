@@ -11,6 +11,7 @@ A DroneCAN RTK GNSS module that connects to a flight controller's CAN port.
 
 * **Receiver:** Septentrio mosaic-X5, L1/L2/L5, up to 100 Hz
 * **Heading:** moving base with two units
+* **Base station:** connects to QGroundControl over USB-C as a [fixed RTK base](px4-instructions.md#fixed-base-configuration)
 * **Sensors:** ST IIS2MDC magnetometer, Bosch BMP390 barometer, InvenSense ICM-42688-P IMU
 * **Interface:** 2× CAN, receiver UART2 and USB-C, UART/I2C port for external sensors, micro-SD logging, safety switch, buzzer
 * **Autopilots:** PX4, ArduPilot

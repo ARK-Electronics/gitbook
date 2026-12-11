@@ -12,6 +12,20 @@ Follow the steps for updating the firmware through the flight controller.
 
 Node firmware 84-1.18.73506671 and later can rewrite its own CAN bootloader: set `SYS_BL_UPDATE` to `1` on the node. The flight controller logs `bootloader updated`, `bootloader unchanged` or `bootloader update failed`, and the parameter returns to `0`.
 
+## Receiver Firmware
+
+The Septentrio mosaic-X5 module firmware can be updated using the [Septentrio RxTools](https://www.septentrio.com/en/products/gps-gnss-receiver-software/rxtools) application.
+
+1. Install [RxTools](https://www.septentrio.com/en/products/gps-gnss-receiver-software/rxtools)
+2. Launch RxControl
+3. Connect to the module on the USB serial connection\
+   ![](<../../.gitbook/assets/image (70).png>)
+4. Under File, select "Upgrade Receiver using Current Connection"\
+   ![](<../../.gitbook/assets/image (71).png>)
+5. Select the SUF firmware file downloaded from [Septentrio's website](https://www.septentrio.com/en/products/gnss-receivers/gnss-receiver-modules/mosaic-x5#resources)\
+   ![](<../../.gitbook/assets/image (72).png>)
+6. Run the upgrade
+
 ## Node Parameters
 
 Set these on the GPS node, then reboot it. Use [QGroundControl](https://docs.px4.io/main/en/dronecan/#qgc-cannode-parameter-configuration), where each CAN node is a separate _Component X_ under **Vehicle Settings > Parameters**, or the [DroneCAN GUI Tool](../../knowledge-base/dronecan-gui-tool-guide.md).
@@ -26,7 +40,7 @@ Set these on the GPS node, then reboot it. Use [QGroundControl](https://docs.px4
 | `CANNODE_SUB_RTCM` | 1 | Receive RTCM corrections from the flight controller |
 | `CANNODE_PUB_MBD` | 0 | Publish `MovingBaselineData`. Set to `1` on a moving base |
 | `CANNODE_SUB_MBD` | 1 | Receive `MovingBaselineData` from a moving base |
-| `SEP_MODE` | 0 | `0` rover, `1` moving base, `2` moving-base rover |
+| `SEP_MODE` | 0 | `0` rover, `1` moving base, `2` moving-base rover. See [Moving Base Heading Configuration](px4-instructions.md#moving-base-heading-configuration) |
 | `SEP_PVT_MODE` | 15 | Bitmask of allowed PVT modes for Rover operation. Bits: `1` = StandAlone, `2` = DGNSS, `4` = RTKFloat, `8` = RTKFixed, `16` = SBAS, `32` = PPP (Galileo HAS, ignored on the mosaic-X5). The receiver uses the most accurate mode available |
 | `SEP_RCV_DYN` | 6 | Receiver dynamics model: `0` = Static, `1` = Quasistatic, `2` = Pedestrian, `3` = Automotive, `4` = RaceCar, `5` = HeavyMachinery, `6` = UAV, `7` = Unlimited |
 | `SEP_OUT_RATE` | 50 | Output rate for GNSS data messages: `-1` = OnChange, or `10` / `20` / `40` / `50` / `100` / `200` / `500` ms. Do not use OnChange on a moving base or its rover |
