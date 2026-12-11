@@ -120,7 +120,7 @@ DroneCAN parameter names, as the [DroneCAN GUI Tool](../../../knowledge-base/dro
 | `ESC_INDEX` | 0 | Motor the flight controller commands this ESC as, 0–31. See [ESC Index / Motor Index](#esc-index-motor-index) |
 | `CAN_NODE` | 0 | Fixed node ID. `0` uses dynamic node allocation |
 | `CAN_TERM_ENABLE` | 0 | Set to `1` on an ESC at either end of the bus to enable its 120Ω termination resistor |
-| `CAN_FD_MBPS` | 0 | CAN FD data bitrate. `0` matches the host; `1`, `2`, `4` or `5` fixes it in Mbps |
+| `CAN_FD_MBPS` | 0 | CAN FD data bitrate. `0` follows the flight controller; `1`, `2`, `4` or `5` fixes it in Mbps. See [CAN FD](#can-fd) |
 | `TELEM_RATE` | 25 | ESC telemetry rate in Hz. `0` disables it |
 | `REQUIRE_ARMING` | 1 | Ignore throttle commands until the flight controller reports armed |
 | `REQUIRE_ZERO_THROTTLE` | 1 | Arm only after a zero throttle command |
@@ -152,6 +152,21 @@ This setting only applies when the ESC is driven over CAN. PWM and DShot use the
 {% hint style="warning" %}
 When running over CAN, each ESC on the same bus must have a unique **ESC Index / Motor Index**. Assign unique indices before commanding more than one ESC on the bus. Boards that have not been configured will share the same index.
 {% endhint %}
+
+***
+
+## CAN FD
+
+The ESC runs CAN FD with ARK32 32.1 or later. With `CAN_FD_MBPS` at `0` it follows the flight controller: once the flight controller sends ESC commands as CAN FD, the ESC replies in CAN FD at the same data rate, and each telemetry message takes one frame instead of three. On a port the flight controller runs as classic CAN, the ESC stays on classic CAN.
+
+| Autopilot | Version | Setup |
+| --------- | ------- | ----- |
+| PX4 | v2.0 or later, PX4 `main` until v2.0 is released | Set `UAVCAN_FD_RATE1` for CAN1 or `UAVCAN_FD_RATE2` for CAN2 to the data rate, then reboot. See [CAN FD](https://docs.px4.io/main/en/dronecan/#can-fd) in the PX4 docs |
+| ArduPilot | Tested on 4.7.3 | Set `CAN_P1_FDBITRATE` to the data rate in Mbps and add `4` (CAN FD) to `CAN_D1_UC_OPTION`, then reboot |
+
+Every node on a CAN FD bus must support CAN FD, so we recommend keeping the ESCs on their own CAN port. We recommend 4 Mbps. On PX4 it is the highest rate the [ARK FPV](../../../flight-controller/ark-fpv/README.md) and [ARKV6X](../../../flight-controller/arkv6x/README.md) can run and the most we recommend on the [ARKV6X-RT](../../../flight-controller/arkv6x-rt/README.md).
+
+We also recommend leaving `CAN_FD_MBPS` at `0`. An ESC fixed to a rate only talks to a flight controller running that rate.
 
 ***
 
