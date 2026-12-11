@@ -11,6 +11,7 @@ A DroneCAN RTK GNSS module that computes heading from two external antennas and 
 
 * **Receiver:** Septentrio mosaic-G5 P3H, P6 or P8, quad-band, centimeter-level RTK
 * **Heading:** dual antenna with one unit
+* **Base station:** connects to QGroundControl over USB-C as a [fixed RTK base](px4-instructions.md#fixed-base-configuration)
 * **Sensors:** ST IIS2MDC magnetometer, Bosch BMP390 barometer, InvenSense ICM-42688-P IMU
 * **Interface:** 2× CAN, receiver UART2 with PPS, receiver USB-C, buzzer
 * **Autopilots:** PX4, ArduPilot
