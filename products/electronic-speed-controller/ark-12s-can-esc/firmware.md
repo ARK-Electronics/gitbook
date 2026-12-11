@@ -163,7 +163,7 @@ The ESC runs CAN FD with ARK32 32.1 or later. With `CAN_FD_MBPS` at `0` it follo
 | --------- | ------- | ----- |
 | PX4 | v2.0 or later, PX4 `main` until v2.0 is released | Set `UAVCAN_FD_RATE1` for CAN1 or `UAVCAN_FD_RATE2` for CAN2 to the data rate, then reboot. See [CAN FD](https://docs.px4.io/main/en/dronecan/#can-fd) in the PX4 docs |
 
-Every node on a CAN FD bus must support CAN FD, so we recommend keeping the ESCs on their own CAN port. We recommend 4 Mbps, the highest rate the [ARK FPV](../../../flight-controller/ark-fpv/README.md) and [ARKV6X](../../../flight-controller/arkv6x/README.md) can run and the most we recommend on the [ARKV6X-RT](../../../flight-controller/arkv6x-rt/README.md).
+Every node on a CAN FD bus must support CAN FD, so we recommend keeping the ESCs on their own CAN port. We recommend 4 Mbps. On PX4 it is the highest rate the [ARK FPV](../../../flight-controller/ark-fpv/README.md) and [ARKV6X](../../../flight-controller/arkv6x/README.md) can run and the most we recommend on the [ARKV6X-RT](../../../flight-controller/arkv6x-rt/README.md).
 
 We also recommend leaving `CAN_FD_MBPS` at `0`. An ESC fixed to a rate only talks to a flight controller running that rate.
 
