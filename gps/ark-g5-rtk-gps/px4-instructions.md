@@ -60,7 +60,7 @@ Apply the [Single GPS Configuration](#single-gps-configuration) flight controlle
 
 ## Fixed Base Configuration
 
-Connect the ARK G5 RTK GPS to the _QGroundControl_ laptop over USB-C. _QGroundControl_ configures it as a base station and forwards its RTCM corrections to the vehicle. Survey-In, a saved base position and the vehicle's parameters are the same as for the [ARK RTK Base](../ark-rtk-base/px4-instructions.md).
+Connect the ARK G5 RTK GPS to the _QGroundControl_ laptop over USB-C. _QGroundControl_ configures it as a base station and forwards its RTCM corrections to the vehicle. For Survey-In and vehicle setup, follow the [ARK RTK Base](../ark-rtk-base/px4-instructions.md) instructions.
 
 ***
 
