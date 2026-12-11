@@ -35,6 +35,12 @@ The node publishes GPS, magnetometer and barometer data with its default paramet
 
 ***
 
+## Fixed Base Configuration
+
+Connect the ARK MOSAIC-X5 RTK GPS to the _QGroundControl_ laptop over USB-C. _QGroundControl_ configures it as a base station and forwards its RTCM corrections to the vehicle. Survey-In, a saved base position and the vehicle's parameters are the same as for the [ARK RTK Base](../ark-rtk-base/px4-instructions.md).
+
+***
+
 ## Troubleshooting
 
 * See our [GPS Placement](../../knowledge-base/gps-placement.md) guide for mounting best practices, interference sources, and antenna positioning.

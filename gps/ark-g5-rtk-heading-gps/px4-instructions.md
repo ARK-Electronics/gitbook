@@ -71,6 +71,16 @@ On the P6 and P8, set `SEP_ANT_MODE` to `2` and reboot the node. The P3H ships w
 
 ***
 
+## Fixed Base Configuration
+
+Connect the ARK G5 RTK Heading GPS to the _QGroundControl_ laptop over USB-C. _QGroundControl_ configures it as a base station and forwards its RTCM corrections to the vehicle. Survey-In, a saved base position and the vehicle's parameters are the same as for the [ARK RTK Base](../ark-rtk-base/px4-instructions.md).
+
+{% hint style="info" %}
+On the P3H, a fixed base needs [receiver firmware](firmware.md#receiver-firmware) 1.1.0 or later.
+{% endhint %}
+
+***
+
 ## Troubleshooting
 
 * **Heading not appearing** — verify `UAVCAN_SUB_GPS_R` is set to 1 and reboot the flight controller.
