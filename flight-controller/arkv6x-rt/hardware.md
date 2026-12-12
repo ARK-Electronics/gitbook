@@ -121,4 +121,4 @@ Each IMU has its own SPI bus, power rail, and data-ready line. On Rev 2.0 the BM
 
 ### PX4 support
 
-PX4 `main` starts the IMUs only on Rev 1.0, and it looks for the barometer on I2C2. Rev 2.0 support is in [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246). See [Firmware](firmware.md) and [Hardware Type](px4-instructions.md#hardware-type).
+PX4 `main` supports both revisions since [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246) merged on 2026-12-11. See [Firmware](firmware.md) for which builds to use, and [Hardware Type](px4-instructions.md#hardware-type) to tell the revisions apart.

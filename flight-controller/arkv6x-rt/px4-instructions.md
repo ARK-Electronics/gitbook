@@ -15,7 +15,7 @@ The board reports its revision as a hardware type. `ver all` prints it in the PX
 | Rev 2.0 (shipping) | `ARKV6XRT001` |
 | Rev 1.0 | `ARKV6XRT000` |
 
-`init/rc.board_sensors` starts the internal sensors by hardware type. With [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246), Rev 2.0 starts three LSM6DSV32X IMUs and the BMP390 on I2C3:
+`init/rc.board_sensors` starts the internal sensors by hardware type. Rev 2.0 starts three LSM6DSV32X IMUs and the BMP390 on I2C3:
 
 ```sh
 lsm6dsv -R 6 -b 1 -s start
@@ -35,13 +35,13 @@ bmp388 -I -b 2 start
 
 The IIS2MDC starts on I2C3 on both revisions.
 
-PX4 `main` doesn't have #30246 yet. On a Rev 2.0 board, a `main` build prints `unsupported FMU hwtype, internal IMUs not started` and looks for the barometer on I2C2. See [Firmware](firmware.md) for building with Rev 2.0 support.
+On a Rev 2.0 board, a PX4 build from before [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246) (2026-12-11) prints `unsupported FMU hwtype, internal IMUs not started` and looks for the barometer on I2C2. See [Firmware](firmware.md) for which builds to use.
 
 ## IMUs
 
 ### Rev 2.0
 
-Rev 2.0 has an ST LSM6DSV32X on each of SPI1, SPI2, and SPI3, at ±32 g / ±4000 dps. With #30246, the SPI1 part starts first, and `CAL_ACC0_PRIO` / `CAL_GYRO0_PRIO` are seeded on it, so it is the primary.
+Rev 2.0 has an ST LSM6DSV32X on each of SPI1, SPI2, and SPI3, at ±32 g / ±4000 dps. The SPI1 part starts first, and `CAL_ACC0_PRIO` / `CAL_GYRO0_PRIO` are seeded on it, so it is the primary.
 
 ### Rev 1.0
 
