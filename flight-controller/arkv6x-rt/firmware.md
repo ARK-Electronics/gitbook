@@ -8,18 +8,9 @@ The board ships with PX4. Source and the build target live in [boards/ark/fmu-v6
 | PX4 bootloader | `ark_fmu-v6xrt_bootloader` |
 
 {% hint style="warning" %}
-**Rev 2.0 isn't in PX4 `main` yet.** ARK ships Rev 2.0. A `main` build starts no IMUs on it and looks for the barometer on the wrong bus. Rev 2.0 support is in [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246). Until it merges, build from that pull request:
+**Build from PX4 `main` dated 2026-12-11 or later.** That is when [PX4-Autopilot#30246](https://github.com/PX4/PX4-Autopilot/pull/30246) added Rev 2.0, the revision ARK ships. An earlier `main` build starts no IMUs on Rev 2.0 and looks for its barometer on the wrong bus. A `main` build from 2026-11-09 to 2026-12-11 receives no Ethernet on the [ARK Pixhawk Autopilot Bus Carrier](../ark-pixhawk-autopilot-bus-carrier/README.md), and neither does a build of the #30246 pull request branch. [PX4-Autopilot#30344](https://github.com/PX4/PX4-Autopilot/pull/30344) fixed that.
 
-```sh
-git clone --recursive https://github.com/PX4/PX4-Autopilot.git
-cd PX4-Autopilot
-git fetch origin pull/30246/head:ark-v6xrt-rev2
-git checkout ark-v6xrt-rev2
-git submodule update --init --recursive
-make ark_fmu-v6xrt_default
-```
-
-Rev 1.0 boards run PX4 `main`. To check which revision you have, see [Hardware Type](px4-instructions.md#hardware-type).
+To check which revision you have, see [Hardware Type](px4-instructions.md#hardware-type).
 {% endhint %}
 
 ## Flashing Firmware
