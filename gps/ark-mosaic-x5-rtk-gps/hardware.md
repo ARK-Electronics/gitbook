@@ -17,7 +17,7 @@
 | CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
 | Logging | Micro-SD slot for mosaic-X5 logging |
 | Power | 5 V; 260 mA average, 340 mA peak |
-| Operating temperature | −20 °C to +70 °C |
+| [Operating temperature](../../knowledge-base/temperature-ratings.md) | −20 °C to +70 °C |
 | Storage temperature | −25 °C to +85 °C |
 | Weight | 21 g |
 
