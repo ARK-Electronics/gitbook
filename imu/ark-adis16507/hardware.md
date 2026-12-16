@@ -11,7 +11,7 @@
 | Interface | SPI, 11-pin JST-GH |
 | Power | 5 V, 41 mA average |
 | Dimensions | 2.5 × 2.25 × 0.71 cm |
-| Operating temperature | −25 °C to +85 °C |
+| [Operating temperature](../../knowledge-base/temperature-ratings.md) | −25 °C to +85 °C |
 | Storage temperature | −25 °C to +85 °C |
 | Weight | 4 g |
 

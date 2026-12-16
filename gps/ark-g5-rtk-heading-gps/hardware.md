@@ -18,7 +18,7 @@
 | CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
 | Power | 4.6–5.4 V, 360 mA |
 | Dimensions | 48.0 × 40.0 × 15.4 mm without antenna, 55.8 × 43.5 × 51.2 mm with the helical antenna on MAIN |
-| Operating temperature | −20 °C to +70 °C |
+| [Operating temperature](../../knowledge-base/temperature-ratings.md) | −20 °C to +70 °C |
 | Storage temperature | −25 °C to +85 °C |
 | Weight | 13.0 g without antenna, 43.5 g with main antenna, 91.0 g with dual antennas |
 

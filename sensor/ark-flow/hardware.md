@@ -17,7 +17,7 @@
 | CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters) |
 | Debug | Pixhawk-standard 6-pin JST-SH |
 | Power | 5 V, 71 mA average, 76 mA max |
-| Operating temperature | 0 °C to +60 °C |
+| [Operating temperature](../../knowledge-base/temperature-ratings.md) | 0 °C to +60 °C |
 | Storage temperature | −25 °C to +85 °C |
 | Dimensions | 3 × 3 × 1.4 cm |
 | Weight | 5 g |

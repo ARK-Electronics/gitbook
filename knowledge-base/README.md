@@ -44,6 +44,10 @@ Reference pages covering core concepts for working with ARK products, drone elec
 [mounting-and-vibration.md](mounting-and-vibration.md)
 {% endcontent-ref %}
 
+{% content-ref url="temperature-ratings.md" %}
+[temperature-ratings.md](temperature-ratings.md)
+{% endcontent-ref %}
+
 {% content-ref url="communication-buses.md" %}
 [communication-buses.md](communication-buses.md)
 {% endcontent-ref %}

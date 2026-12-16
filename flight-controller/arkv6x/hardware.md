@@ -19,7 +19,7 @@
 | Indicators | LEDs |
 | Power | 5 V, 500 mA: 300 mA main system, 200 mA heater |
 | Mounting | PAB. In the bundles, the module is screwed into the ARK PAB Carrier with four M2×8 mm screws |
-| Operating temperature | −10 °C to +60 °C |
+| [Operating temperature](../../knowledge-base/temperature-ratings.md) | −10 °C to +60 °C |
 | Storage temperature | −10 °C to +60 °C |
 | Dimensions | 3.6 × 2.9 × 0.5 cm |
 | Weight | 5.0 g |

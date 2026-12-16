@@ -17,7 +17,7 @@
 | Interfaces | 2× [DroneCAN](https://dronecan.github.io/) (Pixhawk-standard 4-pin JST-GH), F9P UART2 (3-pin JST-GH), debug (Pixhawk-standard 6-pin JST-SH) |
 | CAN termination | Built-in 120 Ω resistor, off by default. Enable it with `CANNODE_TERM`, see [Node Parameters](firmware.md#node-parameters). AP\_Periph cannot enable it |
 | Power | 5 V, 170 mA average, 180 mA max |
-| Operating temperature | −10 °C to +60 °C |
+| [Operating temperature](../../knowledge-base/temperature-ratings.md) | −10 °C to +60 °C |
 | Storage temperature | −10 °C to +60 °C |
 | Weight | 16 g |
 | Compliance | USA built, NDAA compliant. L1/L2 model: [Blue Framework listed](https://tyrionprod.servicenowservices.com/gsp?id=framework_list) |
