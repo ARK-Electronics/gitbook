@@ -1,7 +1,7 @@
 # Hardware Reference
 
 * [Pinout](pinout.md)
-* [Ports and Serial](connections.md) — USB-C modes and the UART map
+* [USB and Serial](connections.md)
 * [Block Diagram](block-diagram.md)
 * [3D Model](3d-model.md)
 * [GPIO Control](gpio-control.md)

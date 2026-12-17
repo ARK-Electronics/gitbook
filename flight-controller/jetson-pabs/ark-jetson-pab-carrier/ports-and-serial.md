@@ -1,4 +1,4 @@
-# Ports and Serial
+# USB and Serial
 
 ## Micro USB
 

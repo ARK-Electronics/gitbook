@@ -1,4 +1,4 @@
-# Ports and Serial
+# USB and Serial
 
 ## USB C
 
