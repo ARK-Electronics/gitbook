@@ -14,15 +14,15 @@ Each input feeds the 5 V bus through its own ideal diode, with no priority betwe
 
 ## How Many Inputs to Connect
 
-One input supplies up to 6 A, about 30 W, for the Jetson module, the flight controller and everything the carrier powers. An Orin NX under load can draw more than that on its own, as [Jetson Power Draw](../../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows, so we recommend connecting all three inputs. The inputs don't share the load evenly, so three inputs carry less than three times what one does. [Carrier Power Inputs](../../../knowledge-base/carrier-power-inputs.md#ideal-diode-or) has a measurement.
+One input supplies up to 6 A, about 30 W, for the Jetson module, the flight controller and everything the carrier powers. An Orin NX under load draws close to that on its own, as [Jetson Power Draw](../../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows, and the flight controller and everything else on the carrier add to it, so we recommend connecting all three inputs. The inputs don't share the load evenly, so three inputs carry less than three times what one does. [Carrier Power Inputs](../../../knowledge-base/carrier-power-inputs.md#ideal-diode-or) has a measurement.
 
 ## Outputs
 
 | Rail | Limit | Connectors |
 |------|-------|------------|
-| `VDD_5V_HIPOWER` | 1.5 A, shared | TELEM1, TELEM3, GPS2, CAN1 |
-| `VDD_5V_PERIPH` | 1.5 A, shared | GPS1, CAN2, UART4/I2C3, I2C3, SPI6, ADIO |
-| `VDD_5V_JPERIPH` | 1.5 A, shared | Jetson CAN, Jetson I2C0, Jetson SPI0, Jetson SPI1, Jetson I2S0, Jetson Fan |
+| `VDD_5V_HIPOWER` | 1.5 A typical, shared | TELEM1, TELEM3, GPS2, CAN1 |
+| `VDD_5V_PERIPH` | 1.5 A typical, shared | GPS1, CAN2, UART4/I2C3, I2C3, SPI6, ADIO |
+| `VDD_5V_JPERIPH` | 1.5 A typical, shared | Jetson CAN, Jetson I2C0, Jetson SPI0, Jetson SPI1, Jetson I2S0, Jetson Fan |
 | Fan 5 V | 500 mA fuse, inside `VDD_5V_JPERIPH` | Jetson Fan |
 | `VDD_5V_SBUS_RC` | 250 mA fuse | RC pin 1 |
 | `VDD_3V3_SPEKTRUM` | 250 mA | RC pin 4 |
@@ -30,7 +30,7 @@ One input supplies up to 6 A, about 30 W, for the Jetson module, the flight cont
 | Camera 3.3 V | 1 A fuse each | Jetson CSI0–CSI3 |
 | `3V3_DP` | 500 mA fuse | Mini DisplayPort |
 | `3V3` | 12 A regulator, shared with the cameras, Mini DisplayPort and the USB hub | Jetson Debug, Jetson M.2 Key E, M.2 Key M (SSD) |
-| USB VBUS | 1.5 A each | Standalone USB 3 port, both USB 3 ports on the combined connector |
+| USB VBUS | 1.5 A typical each | Standalone USB 3 port, both USB 3 ports on the combined connector |
 | USB VBUS | 1 A typical, 750 mA minimum | USB 2.0 port |
 
 The Jetson module, the flight controller module and every rail above draw from the combined power inputs. `VDD_5V_HIPOWER` and `VDD_5V_PERIPH` stay on unless the flight controller switches them off, and `VDD_3V3_SPEKTRUM` stays off until the flight controller switches it on. `VDD_5V_JPERIPH` and `3V3` stay off while the Jetson is in reset.

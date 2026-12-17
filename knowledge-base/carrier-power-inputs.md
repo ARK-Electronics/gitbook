@@ -20,18 +20,17 @@ The highest-priority valid input powers the board and the others are disconnecte
 
 Each input feeds the 5V bus through its own ideal diode, which blocks backfeed between inputs. There is no input priority.
 
-* Two or more of the same ARK power module share the load unevenly, since the input at the highest voltage carries the most current. With three ARK PAB Power Modules drawing 44 W from their supplies to run an ARK Jetson PAB Carrier, two of the modules, both fed at 25 V, drew 20.5 W and 9.6 W. The total 5V draw can exceed one input's rating, but keep each input within its own.
+* Two or more of the same ARK power module share the load unevenly. With three ARK PAB Power Modules drawing 44 W from their supplies to run an ARK Jetson PAB Carrier, two of the modules, both fed at 25 V, drew 20.5 W and 9.6 W. The total 5V draw can exceed one input's rating, but keep each input within its own.
 * Inputs at different voltages don't share: the highest-voltage input carries the load. The [ARK PAB Power Module](../power/ark-pab-power-module/README.md) outputs 5.27 V and the [ARK 12S PAB Power Module](../power/ark-12s-pab-power-module/README.md) 5.2 V, so mixing them adds redundancy but not capacity.
 * An input above 5.84 V is disconnected.
 
 ## Jetson Power Draw
 
-The Jetson module takes most of a Jetson carrier's 5V power. We measured an Orin NX 16GB at the module's own power input:
+The Jetson module takes most of a Jetson carrier's 5V power. We measured an Orin NX 16GB on an ARK Just A Jetson, running CPU and GPU load, at the module's own power input:
 
-| Carrier | Power mode | Load | Module power |
-| --- | --- | --- | --- |
-| ARK Just A Jetson | 40W, the default | CPU and GPU | 27.6 W |
-| ARK Just A Jetson | MAXN\_SUPER | CPU and GPU | 29.4 W |
-| ARK Jetson PAB Carrier | MAXN\_SUPER | GPU matrix multiply | 35.7 W |
+| Power mode | Module power |
+| --- | --- |
+| 40W, the default | 27.6 W |
+| MAXN\_SUPER | 29.4 W |
 
 The flight controller, the carrier's own rails and everything you power from the carrier add to the module's draw. We haven't measured an Orin Nano.

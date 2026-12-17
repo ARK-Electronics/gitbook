@@ -26,15 +26,15 @@ One input supplies up to 4 A, about 20 W, for the Jetson module, the flight cont
 
 | Rail | Limit | Connectors |
 |------|-------|------------|
-| `VDD_5V_HIPOWER` | 1.5 A, shared | Primary Avionics pins 13 and 15 |
-| `VDD_5V_PERIPH` | 1.5 A, shared | Primary Avionics pins 22 and 40, Secondary Avionics pins 1, 13, 22 and 40. Also powers the CAN transceivers, and the fan headers on boards before Rev 3.0 |
+| `VDD_5V_HIPOWER` | 1.5 A typical, shared | Primary Avionics pins 13 and 15 |
+| `VDD_5V_PERIPH` | 1.5 A typical, shared | Primary Avionics pins 22 and 40, Secondary Avionics pins 1, 13, 22 and 40. Also powers the CAN transceivers, and the fan headers on boards before Rev 3.0 |
 | `VDD_5V_SBUS_RC` | 250 mA fuse | Primary Avionics pin 1, Secondary Avionics pin 15 |
 | `3V3_FMU` | Flight controller module's 3.3 V, with a 250 mA fuse on Primary Avionics pin 8 | Primary Avionics pin 8, Flight Controller Debug pin 1 |
 | Fan 5 V | 500 mA fuse, shared by both fan headers | Fan pin 2 |
 | Camera 3.3 V | 1 A fuse each | CAM0, CAM1 |
 | `3V3` | 12 A regulator, shared with the cameras, the USB hub and the Ethernet switch | M.2 Key E, M.2 Key M (SSD), UART2 (Jetson Debug) pin 1 |
-| USB VBUS | 1.5 A each | Both JST-GH USB ports |
-| USB VBUS | 1.5 A, on only while a device is connected | USB-C |
+| USB VBUS | 1.5 A typical each | Both JST-GH USB ports |
+| USB VBUS | 1.5 A typical, on only while a device is connected | USB-C |
 | USB VBUS | 1 A typical, 750 mA minimum | Pixhawk Payload Bus pin 24 |
 | HDMI 5 V | 500 mA fuse | Micro HDMI |
 

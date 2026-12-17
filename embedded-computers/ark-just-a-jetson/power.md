@@ -9,7 +9,7 @@ The board runs from either of two inputs. `BAT IN` takes a battery and feeds an 
 | `BAT IN` | [XT60](pinout.md) | 5.5–75 V, through a 5.2 V, 8 A regulator |
 | `5V IN` | [6-pin Molex CLIK-Mate](pinout.md) | 5 V, 6 A |
 
-The regulator's output and `5V IN` each feed the 5 V bus through their own ideal diode, and each disconnects above 5.84 V. The one at the higher voltage carries the load, and the other takes over if it drops out. Connecting both gives you a backup supply, not more current. We recommend `BAT IN` for a vehicle, since its regulator has the most headroom. `5V IN` alone supplies about 30 W, which an Orin NX under load can exceed, as [Jetson Power Draw](../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows.
+The regulator's output and `5V IN` each feed the 5 V bus through their own ideal diode, and each disconnects above 5.84 V. The one at the higher voltage carries the load, and the other takes over if it drops out. We haven't measured how the two divide a load, so we suggest treating a second input as a backup rather than extra capacity. We recommend `BAT IN` for a vehicle, since its regulator has the most headroom. `5V IN` alone supplies about 30 W, close to what an Orin NX under load draws on its own, as [Jetson Power Draw](../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows.
 
 {% hint style="danger" %}
 Check the battery's polarity before you connect it to `BAT IN`, which has no reverse-polarity protection.
@@ -22,12 +22,12 @@ The [INA238 power monitor](ina238-power-monitor-guide.md) measures the battery v
 | Rail | Limit | Connectors |
 |------|-------|------------|
 | `VBAT_OUT` | Battery voltage from `BAT IN`, no fuse | BAT OUT (XT30) |
-| `VDD_5V_JPERIPH` | 1.5 A, shared | CAN, UART0/GPIO, SPI/GPIO, Fan |
+| `VDD_5V_JPERIPH` | 1.5 A typical, shared | CAN, UART0/GPIO, SPI/GPIO, Fan |
 | Fan 5 V | 500 mA fuse, inside `VDD_5V_JPERIPH` | Fan |
-| `VDD_5V_JPERIPH_2` | 1.5 A, shared | UART1/GPIO, UART2/I2C0, I2S/GPIO |
+| `VDD_5V_JPERIPH_2` | 1.5 A typical, shared | UART1/GPIO, UART2/I2C0, I2S/GPIO |
 | USB VBUS | 1 A typical, 750 mA minimum, each | Both USB JST-GH |
-| USB VBUS | 1.5 A each | Both USB-A |
-| USB VBUS | 1.5 A, on only while a device is connected | USB-C |
+| USB VBUS | 1.5 A typical each | Both USB-A |
+| USB VBUS | 1.5 A typical, on only while a device is connected | USB-C |
 | `5V_PCIE_FFC` | 1 A, set by the connector's two 0.5 A power pins | PCIE |
 | HDMI 5 V | 500 mA fuse | HDMI |
 | Camera 3.3 V | 1 A fuse each | CAM0/CSI0, CAM1/CSI2 |

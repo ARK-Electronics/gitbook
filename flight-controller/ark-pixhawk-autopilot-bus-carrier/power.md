@@ -15,7 +15,7 @@ Connect a computer to only one of the two USB ports, since their power and data 
 
 The carrier runs from one input at a time, in the order `POWER1`, `POWER2`, USB. An input counts as valid between 3.81 V and 5.85 V, and the carrier switches to the next one only when the selected input leaves that range. The inputs never share current, so the selected input carries the flight controller module and every rail, and a second power module gives you a backup supply, not more current.
 
-The selected input feeds the flight controller module directly, and an ARKV6X needs 4.8–5.5 V. A `POWER1` that sags to 4.5 V stays selected and runs the ARKV6X below its minimum. An input above 5.85 V is ignored, so a 2S battery or a 6 V BEC on a power input won't power the board.
+The selected input feeds the flight controller module directly, and an ARKV6X needs 4.8–5.5 V. A `POWER1` that sags to 4.5 V stays selected and runs the ARKV6X below its minimum. The carrier disconnects an input above 5.85 V.
 
 On USB alone, the computer's USB port powers the flight controller module and everything on the carrier's rails.
 
@@ -23,8 +23,8 @@ On USB alone, the computer's USB port powers the flight controller module and ev
 
 | Rail | Limit | Connectors |
 |------|-------|------------|
-| `VDD_5V_HIPOWER` | 1.5 A, shared | GPS2, TELEM1, TELEM3, CAN1 |
-| `VDD_5V_PERIPH` | 1.5 A, shared | GPS1, TELEM2, UART4/I2C3, I2C3, CAN2, ADIO, SPI6 |
+| `VDD_5V_HIPOWER` | 1.5 A typical, shared | GPS2, TELEM1, TELEM3, CAN1 |
+| `VDD_5V_PERIPH` | 1.5 A typical, shared | GPS1, TELEM2, UART4/I2C3, I2C3, CAN2, ADIO, SPI6 |
 | `VDD_5V_SBUS_RC` | 250 mA fuse | RC/SBUS pin 1 |
 | `VDD_5V_PPM_RC` | 250 mA fuse | PPM pin 1 |
 | `VDD_3V3_SPEKTRUM` | 300 mA | RC/SBUS pin 4, DSM pin 1 |
