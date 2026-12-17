@@ -7,6 +7,7 @@ metaLinks:
 # Hardware Reference
 
 * [Pinout](pinout.md)
+* [Power](power.md)
 * [USB and Serial](ports-and-serial.md)
 * [Block Diagram](block-diagram.md)
 * [3D Model](3d-models-and-case-files.md)

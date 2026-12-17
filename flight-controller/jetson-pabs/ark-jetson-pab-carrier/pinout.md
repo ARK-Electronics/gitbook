@@ -4,7 +4,7 @@
 Pinout reference poster (PDF)
 {% endfile %}
 
-`POWER1`–`POWER3` are ideal-diode ORed; see [Carrier Power Inputs](../../../knowledge-base/carrier-power-inputs.md) for load sharing.
+Ratings for `POWER1`–`POWER3`, and how they combine, are on the [Power](power.md) page.
 
 ### **POWER1** - 6 Pin 2.00mm Molex [CLIK-Mate 502443](https://www.molex.com/en-us/part-list/502443)
 

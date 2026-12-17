@@ -160,7 +160,7 @@ Mating plug [0510210400](https://www.digikey.com/en/products/detail/molex/051021
 
 The carrier has two fan headers wired in parallel, a vertical one and a right-angle one, and they share the 500 mA fuse on pin 2. Pin 2 comes from the power inputs on Rev 3.0 boards, so the fan has power whether or not the flight controller enables `VDD_5V_PERIPH`. On earlier revisions, pin 2 is `VDD_5V_PERIPH`.
 
-Power 1–3 are ideal-diode ORed; see [Carrier Power Inputs](../../../knowledge-base/carrier-power-inputs.md) for load sharing.
+Ratings for Power 1–3, and how they combine, are on the [Power](power.md) page.
 
 ### **Power 1 - 6 Pin** [Micro-Lock PLUS 505567](https://www.molex.com/en-us/part-list/505567)
 

@@ -6,7 +6,7 @@
 
 {% file src="../../.gitbook/assets/Pinout Drawing.pdf" %}
 
-The onboard 5V regulator (fed from `BAT IN`) and `5V IN` are ideal-diode ORed; see [Carrier Power Inputs](../../knowledge-base/carrier-power-inputs.md) for load sharing.
+Ratings for `BAT IN` and `5V IN`, and how they combine, are on the [Power](power.md) page.
 
 #### BAT IN - XT60
 
