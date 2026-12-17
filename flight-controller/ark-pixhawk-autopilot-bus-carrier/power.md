@@ -9,8 +9,6 @@ The carrier runs from 5 V on one of three inputs. `POWER1` and `POWER2` take an 
 | `POWER1`, `POWER2` | [6-pin Molex CLIK-Mate](pinout.md) | 5 V, 6 A each |
 | USB | USB-C and the 4-pin JST-GH USB port, wired in parallel | 5 V from the computer |
 
-Connect a computer to only one of the two USB ports, since their power and data lines are joined on the carrier.
-
 ## How the Inputs Combine
 
 The carrier runs from one input at a time, in the order `POWER1`, `POWER2`, USB. An input counts as valid between 3.81 V and 5.85 V, and the carrier switches to the next one only when the selected input leaves that range. The inputs never share current, so the selected input carries the flight controller module and every rail, and a second power module gives you a backup supply, not more current.
