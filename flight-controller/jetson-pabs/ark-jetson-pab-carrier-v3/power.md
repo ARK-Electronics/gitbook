@@ -20,7 +20,7 @@ Each input feeds the 5 V bus through its own ideal diode, with no priority betwe
 
 ## How Many Inputs to Connect
 
-How many inputs you need depends on your load. One input supplies up to 4 A, about 20 W, for the Jetson module, the flight controller and everything powered from the carrier, and an Orin NX module alone drew up to 29.4 W under CPU and GPU load, as [Jetson Power Draw](../../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows. We recommend connecting all three inputs when the Jetson runs under load and the carrier also powers other peripherals. The inputs don't split the load evenly, so leave some margin below their combined rating. Your workload and peripherals set the real budget, so we suggest measuring it on your vehicle.
+How many inputs you need depends on your load. One input supplies up to 4 A, about 20 W, for the Jetson module, the flight controller and everything powered from the carrier, and an Orin NX module alone can draw up to 30 W, as [Jetson Power Draw](../../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows. We recommend connecting all three inputs when the Jetson runs under load and the carrier also powers other peripherals. The inputs don't split the load evenly, so leave some margin below their combined rating. Your workload and peripherals set the real budget, so we suggest measuring it on your vehicle.
 
 ## Outputs
 

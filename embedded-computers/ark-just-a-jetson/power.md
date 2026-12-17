@@ -9,7 +9,7 @@ The board runs from either of two inputs. `BAT IN` takes a battery and feeds an 
 | `BAT IN` | [XT60](pinout.md) | 5.5–75 V, through a 5.2 V, 8 A regulator |
 | `5V IN` | [6-pin Molex CLIK-Mate](pinout.md) | 5 V, 6 A |
 
-The regulator's output and `5V IN` each feed the 5 V bus through their own ideal diode, and each disconnects above 5.84 V. The one at the higher voltage carries the load, and the other takes over if it drops out. We recommend `BAT IN` for a vehicle, since its regulator has more headroom than `5V IN`. Whether `5V IN` is enough depends on your load: it supplies up to 6 A, about 30 W, and an Orin NX module alone drew up to 29.4 W under CPU and GPU load, as [Jetson Power Draw](../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows.
+The regulator's output and `5V IN` each feed the 5 V bus through their own ideal diode, and each disconnects above 5.84 V. The one at the higher voltage carries the load, and the other takes over if it drops out. We recommend `BAT IN` for a vehicle, since its regulator has more headroom than `5V IN`. Whether `5V IN` is enough depends on your load: it supplies up to 6 A, about 30 W, and an Orin NX module alone can draw up to 30 W, as [Jetson Power Draw](../../knowledge-base/carrier-power-inputs.md#jetson-power-draw) shows.
 
 {% hint style="danger" %}
 Check the battery's polarity before you connect it to `BAT IN`, which has no reverse-polarity protection.
