@@ -93,6 +93,7 @@
   * [ARK Pixhawk Autopilot Bus Carrier](flight-controller/ark-pixhawk-autopilot-bus-carrier/README.md)
     * [Hardware Reference](flight-controller/ark-pixhawk-autopilot-bus-carrier/hardware.md)
       * [Pinout](flight-controller/ark-pixhawk-autopilot-bus-carrier/pinout.md)
+      * [Power](flight-controller/ark-pixhawk-autopilot-bus-carrier/power.md)
     * [PX4 Instructions](flight-controller/ark-pixhawk-autopilot-bus-carrier/px4-instructions.md)
   * [Jetson PABs](flight-controller/jetson-pabs/README.md)
     * [ARK Jetson PAB Carrier](flight-controller/jetson-pabs/ark-jetson-pab-carrier/README.md)
