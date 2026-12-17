@@ -4,7 +4,7 @@ metaLinks:
     - ../ark-jetson-pab-carrier/ports-and-serial.md
 ---
 
-# Ports and Serial
+# USB and Serial
 
 ## USB-C
 

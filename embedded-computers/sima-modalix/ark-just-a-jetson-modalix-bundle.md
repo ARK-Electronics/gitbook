@@ -57,7 +57,7 @@ SiMa eLxr default login: user `sima`, password `edgeai`, hostname `modalix`. ARK
 
 Do not install the Jetson Wi-Fi 6E / Remote ID M.2 option — M.2 Key E has no PCIe on Modalix.
 
-The JAJ [Ports and Serial](../ark-just-a-jetson/connections.md) UART map (`/dev/ttyTHS*`) is for NVIDIA Jetson modules.
+The JAJ [USB and Serial](../ark-just-a-jetson/connections.md) UART map (`/dev/ttyTHS*`) is for NVIDIA Jetson modules.
 
 ## Console
 

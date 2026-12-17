@@ -7,7 +7,8 @@ metaLinks:
 # Hardware Reference
 
 * [Pinout](pinout.md)
-* [Ports and Serial](ports-and-serial.md) — USB-C modes and the UART map
+* [Power](power.md)
+* [USB and Serial](ports-and-serial.md)
 * [Block Diagram](block-diagram.md)
 * [3D Model](3d-models-and-case-files.md)
 * [GPIO Control](gpio-control.md)
