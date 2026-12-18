@@ -27,5 +27,5 @@ If successful you should see all of the settings for each motor
 ***
 
 {% hint style="danger" %}
-**Flashing alone is not enough.** You must now set **KV** and **Pole Count** for each motor channel — see [ARK32 Configuration](../ark32-configuration.md).
+**Flashing alone is not enough.** You must now set **KV** and **Pole Count** for each motor channel — see [ARK32 Configuration](../ark32-configuration/README.md).
 {% endhint %}

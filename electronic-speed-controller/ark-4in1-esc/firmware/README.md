@@ -1,7 +1,7 @@
 # Firmware
 
 {% hint style="danger" %}
-**Before first use**, configure **KV**, **Pole Count**, and **Ramp Rate** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 2 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration.md).
+**Before first use**, configure **KV**, **Pole Count**, and **Ramp Rate** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 2 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration/README.md).
 {% endhint %}
 
 The ARK 4IN1 ESC runs **[ARK32](https://github.com/ARK-Electronics/ARK32)**. Use ARK32 on this board.
@@ -35,7 +35,7 @@ Download **`AM32_F051_BOOTLOADER_ARK4IN1`** from [ARK32-bootloader releases](htt
 
 ## Settings
 
-Factory defaults, per motor channel. Set them with the [ARK32 Configurator](https://ark32.arkelectron.com/); see [ARK32 Configuration](../ark32-configuration.md).
+Factory defaults, per motor channel. Set them with the [ARK32 Configurator](https://ark32.arkelectron.com/); see [ARK32 Configuration](../ark32-configuration/README.md).
 
 | Setting | Default | Description |
 |---------|---------|-------------|

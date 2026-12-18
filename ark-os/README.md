@@ -4,7 +4,15 @@
 
 ## ARK-UI
 
-The web UI is served at `http://<hostname>.local` (or the device's IP) — `jetson.local`, `just-a-pi.local`, `pi6x.local`. Pages: **System** (hardware and resource info, hostname), **Autopilot** (status, firmware update, reset), **Connections** (WiFi/Ethernet/LTE, data usage), **Services** (start/stop, autostart, logs, config editing), **Video** (live camera stream), **Logs** (flight log download and upload to Flight Review), and [**ESCs**](escs.md) (configure and flash the ESCs through the flight controller).
+The web UI is served at `http://<hostname>.local` (or the device's IP) — `jetson.local`, `just-a-pi.local`, `pi6x.local`. Its pages:
+
+- **System**: hardware and resource info, hostname
+- **Autopilot**: status, firmware update, reset
+- **Connections**: WiFi, Ethernet and LTE, data usage
+- **Services**: start/stop, autostart, logs, config editing
+- **Video**: live camera stream
+- **Logs**: flight log download and upload to Flight Review
+- [**ESCs**](escs.md): configure and flash the ESCs through the flight controller
 
 <figure><img src="../.gitbook/assets/ark-ui-services.png" alt=""><figcaption><p>Services page — start/stop services, toggle autostart, view logs, edit configs</p></figcaption></figure>
 
