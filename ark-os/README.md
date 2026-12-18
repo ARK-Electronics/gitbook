@@ -12,7 +12,7 @@ The web UI is served at `http://<hostname>.local` (or the device's IP) — `jets
 - **Services**: start/stop, autostart, logs, config editing
 - **Video**: live camera stream
 - **Logs**: flight log download and upload to Flight Review
-- [**ESCs**](escs.md): configure and flash the ESCs through the flight controller
+- [**ARK32**](ark32.md): configure and flash the ESCs through the flight controller
 
 <figure><img src="../.gitbook/assets/ark-ui-services.png" alt=""><figcaption><p>Services page — start/stop services, toggle autostart, view logs, edit configs</p></figcaption></figure>
 

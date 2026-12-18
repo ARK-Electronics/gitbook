@@ -10,7 +10,7 @@ ARK-OS services are system-level [systemd services](https://www.freedesktop.org/
 
 **mavlink-router** routes MAVLink between the flight controller (USB, `/dev/ttyACM0`) and user-defined UDP/TCP endpoints such as QGroundControl. Default config: [main.conf](https://github.com/ARK-Electronics/ARK-OS/blob/main/services/mavlink-router/main.conf).
 
-**esc-configurator** serves the ARK-UI [**ESCs**](escs.md) page and connects it to the flight controller's USB port. It stops mavlink-router while a browser is connected and starts it again when the session ends.
+**esc-configurator** serves the ARK-UI [**ARK32**](ark32.md) page and connects it to the flight controller's USB port. It stops mavlink-router while a browser is connected and starts it again when the session ends.
 
 **rtsp-server** streams the first CSI camera over RTSP at `rtsp://<hostname>.local:5600/camera1` using gstreamer.
 

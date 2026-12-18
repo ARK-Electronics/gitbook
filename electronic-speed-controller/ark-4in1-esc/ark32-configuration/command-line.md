@@ -15,7 +15,7 @@ ark32-cli -p /dev/ttyACM0 flash --esc all --release v32.5
 
 Use the flight controller's port that `ark32-cli ports` lists, such as `COM5` on Windows. On PX4, run `ark32-cli -p /dev/ttyACM0 px4-setup` first if `info` reports that the port only talks MAVLink. `ark32-cli --help` lists every command.
 
-Through ARK-OS, give the companion's address instead of a serial port, here `pi6x.local`. On PX4, each session starts with `px4-setup`, as on the [**ESCs**](../../../ark-os/escs.md) page:
+Through ARK-OS, give the companion's address instead of a serial port, here `pi6x.local`. On PX4, each session starts with `px4-setup`, as on the [**ARK32**](../../../ark-os/ark32.md) page:
 
 ```bash
 ark32-cli -p ws://pi6x.local/ark32-configurator/ws px4-setup

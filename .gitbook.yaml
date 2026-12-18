@@ -8,6 +8,7 @@ structure:
 # GitBook builds a URL from the site section slug (products/) and the page's SUMMARY.md nesting,
 # so a key is products/ plus the old nav path, without .md (a README takes its directory's name).
 redirects:
+  products/ark-os/escs: ark-os/ark32.md
   products/electronic-speed-controller/ark-4in1-esc/am32-configuration: electronic-speed-controller/ark-4in1-esc/ark32-configuration/README.md
   products/electronic-speed-controller/ark-4in1-esc/firmware/ark32-configuration: electronic-speed-controller/ark-4in1-esc/ark32-configuration/README.md
   products/electronic-speed-controller/ark-4in1-esc/firmware/ardupilot-esc-passthrough: electronic-speed-controller/ark-4in1-esc/ark32-configuration/ardupilot-passthrough.md

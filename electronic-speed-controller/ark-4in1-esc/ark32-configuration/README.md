@@ -20,7 +20,7 @@ The configurator reaches the ESCs through the flight controller's USB port. Set 
 | ArduPilot  | [ArduPilot Passthrough](ardupilot-passthrough.md)   |
 | Betaflight | [Betaflight Passthrough](betaflight-passthrough.md) |
 
-On a Pi6X Flow or a Jetson carrier, the flight controller's USB goes to the companion computer, so use the **ESCs** page in ARK-UI instead of the hosted configurator. See [ESCs](../../../ark-os/escs.md).
+On a Pi6X Flow or a Jetson carrier, the flight controller's USB goes to the companion computer, so use the **ARK32** page in ARK-UI instead of the hosted configurator. See [ARK32 page](../../../ark-os/ark32.md).
 
 1. Power the ESCs and connect the flight controller to your computer over USB.
 2. Open the [ARK32 Configurator](https://ark32.arkelectron.com/), choose the flight controller's port and click **Connect**.\
