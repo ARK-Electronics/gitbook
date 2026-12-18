@@ -4,16 +4,16 @@ description: Configure and flash the ESCs through the flight controller from the
 
 # ESCs
 
-The **ESCs** page in ARK-UI is the [ARK32 Configurator](https://ark32.arkelectron.com/) served by the companion computer, and it reaches the ESCs through the flight controller's USB connection to the companion. Open `http://<hostname>.local`, such as `http://pi6x.local`, from any computer on the same network and click **ESCs**. It reads, writes and flashes AM32 and ARK32 ESCs the same way the hosted configurator does, so the settings on [ARK32 Configuration](../electronic-speed-controller/ark-4in1-esc/ark32-configuration.md) apply.
+The **ESCs** page in ARK-UI is the [ARK32 Configurator](https://ark32.arkelectron.com/) served by the companion computer, and it reaches the ESCs through the flight controller's USB connection to the companion. Open `http://<hostname>.local`, such as `http://pi6x.local`, from any computer on the same network and click **ESCs**. It reads, writes and flashes AM32 and ARK32 ESCs the same way the hosted configurator does, so the settings on [ARK32 Configuration](../electronic-speed-controller/ark-4in1-esc/ark32-configuration/README.md) apply.
 
 | Autopilot | Requirement |
 | --------- | ----------- |
-| PX4       | A build from `main` with ESC passthrough (`esc_4way`), which ARK's PX4 boards enable. PX4 1.18 doesn't include it. |
-| ArduPilot | The motor outputs and passthrough parameters on [Ardupilot ESC Passthrough](../electronic-speed-controller/ark-4in1-esc/firmware/ardupilot-esc-passthrough.md), then a reboot. |
+| PX4       | A build from `main` with ESC passthrough (`esc_4way`), which ARK's PX4 boards enable. PX4 1.18 doesn't include it. See [PX4 Passthrough](../electronic-speed-controller/ark-4in1-esc/ark32-configuration/px4-passthrough.md). |
+| ArduPilot | The motor outputs and passthrough parameters on [ArduPilot Passthrough](../electronic-speed-controller/ark-4in1-esc/ark32-configuration/ardupilot-passthrough.md), then a reboot. |
 
 ## Connecting on PX4
 
-Each session on PX4 starts with **Set it up**. The first **Connect** offers it, and clicking it sets `SYS_USB_AUTO` to 1 and reboots the flight controller, so its USB port listens for the configurator. Click **Connect** again once the flight controller is back. When you disconnect, ARK-OS sets `SYS_USB_AUTO` back to 2, so the port talks MAVLink again.
+ARK-OS sets `SYS_USB_AUTO` back to 2 when you disconnect, so the port talks MAVLink again. Each session on PX4 therefore starts with **Set it up**, as on [PX4 Passthrough](../electronic-speed-controller/ark-4in1-esc/ark32-configuration/px4-passthrough.md), and a second **Connect** once the flight controller is back.
 
 ## While a Session Is Open
 

@@ -1,10 +1,10 @@
 ---
 description: >-
-  This page details how to configure Ardupilot for use with the
-  ARK32 Configurator to flash firmware.
+  Set up ArduPilot so the ARK32 Configurator reaches the ESCs through the
+  flight controller.
 ---
 
-# Ardupilot ESC Passthrough
+# ArduPilot Passthrough
 
 Connect the ESC to a Flight Controller flashed with Ardupilot (eg ARK FPV). Power on your ESC and Flight controller and connect to your Host PC via USB. Modify the Ardupilot parameters using [QGroundControl](https://qgroundcontrol.com/):
 
@@ -32,6 +32,6 @@ SERVO_BLH_AUTO to 1
 SERVO_BLH_MASK to 15 (if using output channels 1 - 4)
 ```
 
-Follow the instructions on the [Flash ARK32](flash-ark32.md) page to flash firmware.
+ArduPilot boards show two USB serial ports with the same name, and only the first passes through to the ESCs. Then connect as on [ARK32 Configuration](README.md#connecting).
 
 [^1]: 
