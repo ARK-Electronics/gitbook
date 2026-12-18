@@ -1,7 +1,7 @@
 # Firmware
 
 {% hint style="danger" %}
-**Before first use**, configure **KV**, **Pole Count**, and **Ramp Rate** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 2 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration.md).
+**Before first use**, configure **KV**, **Pole Count**, and **Ramp Rate** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 2 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration/README.md).
 {% endhint %}
 
 The ARK 4IN1 ESC runs **[ARK32](https://github.com/ARK-Electronics/ARK32)**. Use ARK32 on this board.
@@ -21,7 +21,7 @@ Full write-up: [What ARK32 adds](https://github.com/ARK-Electronics/ARK32#what-a
 
 ## Updating
 
-Flash ARK32 through a Betaflight or ArduPilot flight controller with the [ARK32 Configurator](https://ark32.arkelectron.com/). See [Flash ARK32](flash-ark32.md); ArduPilot needs [ESC passthrough](ardupilot-esc-passthrough.md) set up first. For a blank or corrupted ESC, or to update the bootloader, see [Flash Bootloader](flash-bootloader.md).
+Flash ARK32 through a PX4, ArduPilot or Betaflight flight controller with the [ARK32 Configurator](https://ark32.arkelectron.com/), or over SWD. See [Flash Application](flash-application.md). For a blank or corrupted ESC, or to update the bootloader, see [Flash Bootloader](flash-bootloader.md).
 
 ## Downloads
 
@@ -35,7 +35,7 @@ Download **`AM32_F051_BOOTLOADER_ARK4IN1`** from [ARK32-bootloader releases](htt
 
 ## Settings
 
-Factory defaults, per motor channel. Set them with the [ARK32 Configurator](https://ark32.arkelectron.com/); see [ARK32 Configuration](../ark32-configuration.md).
+Factory defaults, per motor channel. Set them with the [ARK32 Configurator](https://ark32.arkelectron.com/); see [ARK32 Configuration](../ark32-configuration/README.md).
 
 | Setting | Default | Description |
 |---------|---------|-------------|

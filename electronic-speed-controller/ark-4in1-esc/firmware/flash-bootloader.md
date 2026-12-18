@@ -16,12 +16,12 @@ Flashing current [ARK32](https://github.com/ARK-Electronics/ARK32/releases) app 
 
 ## Factory image (blank chip)
 
-For a **blank chip**, flash the full-chip factory image from [ARK32 releases](https://github.com/ARK-Electronics/ARK32/releases). Use **`ARK32_ARK_4IN1_F051_<version>.factory.bin`**. That one file writes the bootloader, app, and EEPROM defaults.
+For a **blank chip**, flash the full-chip factory image from [ARK32 releases](https://github.com/ARK-Electronics/ARK32/releases). Use **`ARK32_ARK_4IN1_F051_<version>.factory.img`**. That one file writes the bootloader, app, and EEPROM defaults.
 
 Setup, probe, and `st-flash` usage: [ST-LINK Flashing Guide](../../../knowledge-base/st-link-flashing-guide.md). Then:
 
 ```bash
-st-flash write ARK32_ARK_4IN1_F051_<version>.factory.bin 0x08000000
+st-flash write ARK32_ARK_4IN1_F051_<version>.factory.img 0x08000000
 ```
 
 You can also build the same image with `make factory-image` in [ARK32](https://github.com/ARK-Electronics/ARK32).
