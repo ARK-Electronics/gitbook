@@ -29,7 +29,7 @@
 
 * [ARK-OS](ark-os/README.md)
   * [Services](ark-os/services.md)
-  * [ESCs](ark-os/escs.md)
+  * [ARK32](ark-os/ark32.md)
   * [Apt: Hold Back Risky Packages](ark-os/apt-hold-back.md)
 
 ## Products
