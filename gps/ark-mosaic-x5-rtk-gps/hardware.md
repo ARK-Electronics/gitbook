@@ -101,7 +101,7 @@ Without valid firmware the node stays in the bootloader until the flight control
 
 ## Interference Protection
 
-AIM+ is Septentrio's protection against jamming and spoofing, and it runs inside the mosaic-X5 receiver. The receiver filters out narrowband and wideband interference, and it checks the satellite signals for signs of spoofing. The protection comes from the receiver, not the antenna, and ARK doesn't offer an anti-jamming antenna.
+AIM+ is Septentrio's protection against jamming and spoofing, and it runs inside the mosaic-X5 receiver. The receiver filters out narrowband and wideband interference, and it checks the satellite signals for signs of spoofing.
 
 ARK's factory configuration turns the wideband filtering on, and resetting the receiver to its defaults turns it off.
 
