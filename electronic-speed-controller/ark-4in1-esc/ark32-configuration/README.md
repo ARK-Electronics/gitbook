@@ -3,7 +3,7 @@
 After flashing ARK32, you must configure each motor channel using the [ARK32 Configurator](https://ark32.arkelectron.com/). The default settings will not match your motor.
 
 {% hint style="danger" %}
-**KV and Pole Count must match your motor.** Incorrect values cause desync, failure to spin up, or motor stalling under load.
+**Motor KV and Motor Poles must match your motor.** Incorrect values cause desync, failure to spin up, or motor stalling under load.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -23,12 +23,12 @@ The configurator reaches the ESCs through the flight controller's USB port. Set 
 On a Pi6X Flow or a Jetson carrier, the flight controller's USB goes to the companion computer, so use the **ARK32** page in ARK-UI instead of the hosted configurator. See [ARK32 page](../../../ark-os/ark32.md).
 
 1. Power the ESCs and connect the flight controller to your computer over USB.
-2. Open the [ARK32 Configurator](https://ark32.arkelectron.com/), choose the flight controller's port and click **Connect**.\
-   ![](<../../../.gitbook/assets/image (43).png>)
+2. Open the [ARK32 Configurator](https://ark32.arkelectron.com/), click **Port select** and pick the flight controller's port in your browser's list, then click **Connect**.\
+   ![](../../../.gitbook/assets/ark32-configurator-connect.png)
 3. Click **Read**. Each motor channel's settings appear.\
-   ![](<../../../.gitbook/assets/image (44).png>)
+   ![](../../../.gitbook/assets/ark32-configurator-read.png)
 
-<figure><img src="../../../.gitbook/assets/image (45).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/ark32-configurator-settings.png" alt=""><figcaption></figcaption></figure>
 
 ## Flashing Firmware
 
@@ -42,18 +42,18 @@ To flash over SWD instead, see [Flash Application](../firmware/flash-application
 
 ## Required Settings
 
-| Setting    | Value                                      | Description                                                                                |
-| ---------- | ------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Motor KV   | From the motor's datasheet                 | RPM per volt rating of the motor. Used by ARK32 to derive timing and protection thresholds. |
-| Pole Count | From the motor's datasheet. **2–128**.     | Number of **magnets on the rotor**, not stator slots.                                       |
-| Ramp Rate  | **2 %/ms** factory. **0.1–20 %/ms**.       | How fast duty may change, in percent of full throttle per millisecond. Caps all three rpm bands (firmware limits: startup 2, low rpm 6, high rpm 16 %/ms). Values under 1 %/ms use a finer 0.1 %/ms step. |
+| Setting        | Value                                      | Description                                                                                |
+| -------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Motor KV       | From the motor's datasheet                 | RPM per volt rating of the motor. Used by ARK32 to derive timing and protection thresholds. |
+| Motor Poles    | From the motor's datasheet. **2–128**.     | Number of **magnets on the rotor**, not stator slots.                                       |
+| Max Ramp Speed | **2 %/ms** factory. **0.1–20 %/ms**.       | How fast duty may change, in percent of full throttle per millisecond. Caps all three rpm bands (firmware limits: startup 2, low rpm 6, high rpm 16 %/ms). Values under 1 %/ms use a finer 0.1 %/ms step. |
 
 Starting ramp rates by motor kV: [Low KV Large Prop Systems](../firmware/#low-kv-large-prop-systems).
 
 ## Applying the Settings
 
 1. Click **Read**.
-2. Set **Motor KV**, **Motor Poles**, and **Ramp Rate** for each of the four motor channels.
+2. Set **Motor KV**, **Motor Poles** and **Max Ramp Speed** for each of the four motor channels.
 3. Click **Save**.
 
 Every setting is documented in the configurator **Settings guide**. The same text lives in [ARK32 `doc/eeprom-settings.md`](https://github.com/ARK-Electronics/ARK32/blob/ark-release/doc/eeprom-settings.md).
