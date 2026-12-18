@@ -4,7 +4,7 @@ description: Configure and flash the ESCs through the flight controller from the
 
 # ESCs
 
-The **ESCs** page in ARK-UI is the [ARK32 Configurator](https://ark32.arkelectron.com/) served by the companion computer, and it reaches the ESCs through the flight controller's USB connection to the companion. Open `http://<hostname>.local`, such as `http://pi6x.local`, from any computer on the same network and click **ESCs**. It reads, writes and flashes AM32 and ARK32 ESCs the same way the hosted configurator does, so the settings on [ARK32 Configuration](../electronic-speed-controller/ark-4in1-esc/ark32-configuration/README.md) apply.
+The **ESCs** page in ARK-UI is the [ARK32 Configurator](https://ark32.arkelectron.com/) served by the companion computer, and it reaches the ESCs through the flight controller's USB connection to the companion. Open `http://<hostname>.local`, such as `http://pi6x.local`, from any computer on the same network and click **ESCs**. It reads, writes and flashes AM32 and ARK32 ESCs the same way the hosted configurator does, so the settings on [ARK32 Configuration](../electronic-speed-controller/ark-4in1-esc/ark32-configuration.md) apply.
 
 | Autopilot | Requirement |
 | --------- | ----------- |
