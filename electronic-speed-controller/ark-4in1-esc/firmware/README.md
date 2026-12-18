@@ -1,7 +1,7 @@
 # Firmware
 
 {% hint style="danger" %}
-**Before first use**, configure **Motor KV**, **Motor Poles** and **Max Ramp Speed** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 2 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration/README.md).
+**Before first use**, configure **Motor KV**, **Motor Poles** and **Max Ramp Speed** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 1 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration/README.md).
 {% endhint %}
 
 The ARK 4IN1 ESC runs **[ARK32](https://github.com/ARK-Electronics/ARK32)**. Use ARK32 on this board.
@@ -13,7 +13,7 @@ ARK32 keeps DShot, PWM, KISS telemetry, and passthrough flashing. Changes that m
 | Change | Why it matters |
 | ------ | -------------- |
 | More reliable commutation | A missed zero-cross is one extra step, not a drop back to open-loop timing. The motor stays locked instead of bouncing between modes. |
-| No hidden ramp back-off | Scaled by pack voltage, so one setting means the same volts per millisecond on 4S or 8S. Nothing at runtime lowers it — the firmware does not quietly slow the ramp after a desync. |
+| No hidden ramp back-off | The ramp runs at the rate you set on any pack voltage. Nothing at runtime lowers it — the firmware does not quietly slow the ramp after a desync. |
 | Bidirectional DShot idle detection | The bootloader uses pulse width, not pin level, so the ESC does not get stuck in the bootloader when DShot idles high. |
 | Hardware-in-the-loop CI | Tested on the ARK 4IN1, not only simulated. |
 
@@ -41,7 +41,7 @@ Factory defaults, per motor channel. Set them with the [ARK32 Configurator](http
 |---------|---------|-------------|
 | Motor KV | 1020 | Motor nameplate kV. Set it to your motor's |
 | Motor Poles | 14 | Magnets on the rotor. Set it to your motor's |
-| Max Ramp Speed | 2 %/ms | How fast duty may change, in percent of full throttle per millisecond. See [Low KV Large Prop Systems](#low-kv-large-prop-systems) |
+| Max Ramp Speed | 1 %/ms | How fast duty may change, in percent of full throttle per millisecond. See [Low KV Large Prop Systems](#low-kv-large-prop-systems) |
 | Timing Advance | 15°, fixed | How early the ESC commutates relative to the BEMF zero-cross |
 | PWM Type | By RPM | Switching frequency follows commutation speed |
 | Protocol | DShot | Throttle input. PWM input needs a [PWM Calibration](../pwm-calibration.md) |
@@ -58,10 +58,10 @@ Set **Max Ramp Speed** in the [ARK32 Configurator](https://ark32.arkelectron.com
 | Motor kV | Typical prop | Starting ramp |
 | -------- | ------------ | ------------- |
 | High (~1800+) | 5–7" | 16 %/ms |
-| Mid (~800–1500) | 7–10" | **2 %/ms** (factory) |
+| Mid (~800–1500) | 7–10" | **1 %/ms** (factory) |
 | Low (~500 and below) | 10"+ | 1 %/ms or lower |
 
-The setting is a **ceiling on all three rpm bands**, not a rate the ESC always applies. The firmware ramps at up to 2 %/ms during startup, 6 %/ms at low rpm and 16 %/ms once spun up, and your value lowers each of those. The factory 2 %/ms therefore flattens the progression — the ESC ramps at the startup rate everywhere, including cruise, which is what makes it safe on a large prop. Set 16 %/ms or higher and all three bands run at their firmware defaults.
+The setting is a **ceiling on all three rpm bands**, not a rate the ESC always applies. The firmware ramps at up to 2 %/ms during startup, 6 %/ms at low rpm and 16 %/ms once spun up, and your value lowers each of those. The factory 1 %/ms therefore flattens the progression — the ESC ramps at 1 %/ms everywhere, below even the startup limit and including cruise, which is what makes it safe on a large prop. Set 16 %/ms or higher and all three bands run at their firmware defaults.
 
 A separate slow-ramp firmware is not required — ramp rate is an EEPROM setting on the regular ARK32 image.
 
