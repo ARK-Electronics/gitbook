@@ -86,6 +86,12 @@ The receiver configuration ARK saves at the factory sets both LEDs; resetting th
 
 Without valid firmware the node stays in the bootloader until the flight controller flashes it.
 
+## Interference Protection
+
+AIM+ is Septentrio's protection against jamming and spoofing, and it runs inside the mosaic-G5 receiver. The receiver filters out narrowband and wideband interference, and it checks the satellite signals for signs of spoofing. AIM+ is on by default. The protection comes from the receiver, not the antenna, and ARK doesn't offer an anti-jamming antenna.
+
+Septentrio describes how it works on its [jamming protection](https://www.septentrio.com/en/learn-more/advanced-positioning-technology/aim-anti-jamming-protection) and [spoofing protection](https://www.septentrio.com/en/learn-more/advanced-positioning-technology/aim-anti-spoofing-protection) pages.
+
 ## 3D Model and Case
 
 The ARK G5 RTK Heading GPS shares these files.
