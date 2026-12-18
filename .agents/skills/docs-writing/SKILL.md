@@ -33,7 +33,7 @@ A page goes wrong in three directions: clipped notes, flat statements in a row, 
 - Why the page exists, who it's for, or what it will cover. A page that leaves a topic to another manual can say so in one sentence and link to it.
 - Reassurance, such as "no X required", "works out of the box", "simply", "easily" or "seamless".
 - Intensifiers on a fact, such as "single worst", "completely", "significantly" or "perfectly". Give the number instead: "raises the noise floor by 20 dB". They are fine on advice, as in "only when absolutely necessary".
-- Failure stories. State the limit and what to do about it. The customer report that prompted a change belongs in the commit message.
+- Failure stories. State the limit and what to do about it.
 - Whatever the table, command or figure next to the sentence already shows.
 - Internals the reader can't act on, such as how the image builds a driver or which clock pin limits a port's lanes. Keep the constraint and drop the mechanism.
 - Datasheet detail, such as which part sets a rating, absolute maximums or the PCB stackup.
