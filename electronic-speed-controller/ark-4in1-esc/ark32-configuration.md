@@ -27,7 +27,29 @@ Starting ramp rates by motor kV: [Low KV Large Prop Systems](firmware/#low-kv-la
 3. Set **Motor KV**, **Motor Poles**, and **Ramp Rate** for each of the four motor channels.
 4. Click **Write Settings**.
 
+On a Pi6X Flow or a Jetson carrier, the flight controller's USB goes to the companion computer, so use the **ESCs** page in ARK-UI instead of the hosted configurator. See [ESCs](../../ark-os/escs.md).
+
 Every setting is documented in the configurator **Settings guide**. The same text lives in [ARK32 `doc/eeprom-settings.md`](https://github.com/ARK-Electronics/ARK32/blob/ark-release/doc/eeprom-settings.md).
+
+## Command Line
+
+`ark32-cli` does the same from a terminal. Download the build for your computer from the [ark32-configurator releases](https://github.com/ARK-Electronics/ark32-configurator/releases), for Linux x64, Linux arm64 or Windows x64. Each archive holds the `ark32-cli` executable and the `node_modules` folder it needs beside it.
+
+```bash
+ark32-cli ports
+ark32-cli -p /dev/ttyACM0 info
+ark32-cli -p /dev/ttyACM0 read --esc all -o esc-backup
+ark32-cli -p /dev/ttyACM0 flash --esc all --release v32.5
+```
+
+Use the flight controller's port that `ark32-cli ports` lists, such as `COM5` on Windows. On PX4, run `ark32-cli -p /dev/ttyACM0 px4-setup` first if `info` reports that the port only talks MAVLink. `ark32-cli --help` lists every command.
+
+Through ARK-OS, give the companion's address instead of a serial port, here `pi6x.local`. On PX4, each session starts with `px4-setup`, as on the **ESCs** page:
+
+```bash
+ark32-cli -p ws://pi6x.local/ark32-configurator/ws px4-setup
+ark32-cli -p ws://pi6x.local/ark32-configurator/ws read --esc all -o esc-backup
+```
 
 ## Edge Cases
 
