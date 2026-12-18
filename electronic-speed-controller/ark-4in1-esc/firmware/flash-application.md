@@ -19,5 +19,5 @@ st-flash --format ihex write ARK32_ARK_4IN1_F051_<version>.hex
 This writes the application only, so the ESC keeps its bootloader and its settings. An ESC without the bootloader needs the factory image instead; see [Flash Bootloader](flash-bootloader.md).
 
 {% hint style="danger" %}
-**Flashing alone is not enough.** You must now set **KV** and **Pole Count** for each motor channel — see [ARK32 Configuration](../ark32-configuration/README.md).
+**Flashing alone is not enough.** You must now set **Motor KV** and **Motor Poles** for each motor channel — see [ARK32 Configuration](../ark32-configuration/README.md).
 {% endhint %}

@@ -3,7 +3,7 @@
 After flashing ARK32, you must configure each motor channel using the [ARK32 Configurator](https://ark32.arkelectron.com/). The default settings will not match your motor.
 
 {% hint style="danger" %}
-**KV and Pole Count must match your motor.** Incorrect values cause desync, failure to spin up, or motor stalling under load.
+**Motor KV and Motor Poles must match your motor.** Incorrect values cause desync, failure to spin up, or motor stalling under load.
 {% endhint %}
 
 {% hint style="warning" %}

@@ -1,7 +1,7 @@
 # Firmware
 
 {% hint style="danger" %}
-**Before first use**, configure **KV**, **Pole Count**, and **Ramp Rate** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 2 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration/README.md).
+**Before first use**, configure **Motor KV**, **Motor Poles** and **Max Ramp Speed** for each motor channel in the [ARK32 Configurator](https://ark32.arkelectron.com/). The KV/pole defaults will not match your motor. Factory ramp is 2 %/ms — lower it for large props. See [ARK32 Configuration](../ark32-configuration/README.md).
 {% endhint %}
 
 The ARK 4IN1 ESC runs **[ARK32](https://github.com/ARK-Electronics/ARK32)**. Use ARK32 on this board.
@@ -41,7 +41,7 @@ Factory defaults, per motor channel. Set them with the [ARK32 Configurator](http
 |---------|---------|-------------|
 | Motor KV | 1020 | Motor nameplate kV. Set it to your motor's |
 | Motor Poles | 14 | Magnets on the rotor. Set it to your motor's |
-| Ramp Rate | 2 %/ms | How fast duty may change, in percent of full throttle per millisecond. See [Low KV Large Prop Systems](#low-kv-large-prop-systems) |
+| Max Ramp Speed | 2 %/ms | How fast duty may change, in percent of full throttle per millisecond. See [Low KV Large Prop Systems](#low-kv-large-prop-systems) |
 | Timing Advance | 15°, fixed | How early the ESC commutates relative to the BEMF zero-cross |
 | PWM Type | By RPM | Switching frequency follows commutation speed |
 | Protocol | DShot | Throttle input. PWM input needs a [PWM Calibration](../pwm-calibration.md) |
@@ -53,7 +53,7 @@ Factory defaults, per motor channel. Set them with the [ARK32 Configurator](http
 
 Low KV motors swinging large props on higher cell counts (e.g. 6S with 10"+ props) can experience **desync events during rapid throttle changes**. The root cause is motor coil demagnetization time extending past the BEMF sensing window when current spikes during a fast throttle transient — the ESC temporarily loses rotor position and the motor stutters. Limiting how fast the duty cycle can change keeps the transient current in check and preserves the sensing window.
 
-Set ramp rate in the [ARK32 Configurator](https://ark32.arkelectron.com/). These are **rough starting points** — raise for more punch, lower if the motor stutters when throttle increases quickly:
+Set **Max Ramp Speed** in the [ARK32 Configurator](https://ark32.arkelectron.com/). These are **rough starting points** — raise for more punch, lower if the motor stutters when throttle increases quickly:
 
 | Motor kV | Typical prop | Starting ramp |
 | -------- | ------------ | ------------- |
