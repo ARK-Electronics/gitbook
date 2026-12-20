@@ -9,5 +9,6 @@ A SiMa.ai SoM, pin-compatible with the NVIDIA Jetson Orin NX/Nano (260-pin SODIM
 
 ## Documentation
 
+* [ARK Jetson PAB Modalix Bundle](ark-jetson-pab-modalix-bundle.md)
 * [ARK Jetson PAB V3 Modalix Bundle](ark-jetson-pab-v3-modalix-bundle.md)
 * [ARK Just A Jetson Modalix Bundle](ark-just-a-jetson-modalix-bundle.md)
