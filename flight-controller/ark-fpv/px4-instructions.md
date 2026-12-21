@@ -4,7 +4,7 @@
 ARK FPV PX4 Documentation
 {% endembed %}
 
-PX4 main starts the LSM6DSV32X on an ARK FPV 32X. To build or flash PX4, see [Firmware](firmware.md#px4).
+PX4 v1.18.0 and later start the LSM6DSV32X on an ARK FPV 32X. PX4 has a separate build for each vehicle type. To choose, flash or build one, see [Firmware](firmware.md#px4).
 
 ## PWM Outputs
 
