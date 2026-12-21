@@ -2,19 +2,42 @@
 
 The ARK FPV ships with PX4. It also runs ArduPilot and Betaflight. The ARK FPV 32X uses the same build targets.
 
-PX4 main starts the LSM6DSV32X on an ARK FPV 32X (`ARKFPV001`), and so does release/1.18 after v1.18.0-rc1 ([backport](https://github.com/PX4/PX4-Autopilot/pull/29375)). ArduPilot master starts it too. The [ArduPilot 4.7 backport](https://github.com/ArduPilot/ardupilot/pull/34484) is open. The published Betaflight `ARK_FPV` target selects the IIM-42653; [32X support](https://github.com/betaflight/config/pull/1201) is in review.
+PX4 v1.18.0 and later start the LSM6DSV32X on an ARK FPV 32X (`ARKFPV001`). ArduPilot master starts it too. The [ArduPilot 4.7 backport](https://github.com/ArduPilot/ardupilot/pull/34484) is open. The published Betaflight `ARK_FPV` target selects the IIM-42653; [32X support](https://github.com/betaflight/config/pull/1201) is in review.
 
 | Firmware | Build target |
 |----------|--------------|
-| PX4 | `ark_fpv_default` ([boards/ark/fpv](https://github.com/PX4/PX4-Autopilot/tree/main/boards/ark/fpv)) |
+| PX4 | `ark_fpv_default` for multicopters, or the [build for your vehicle](#builds) ([boards/ark/fpv](https://github.com/PX4/PX4-Autopilot/tree/main/boards/ark/fpv)) |
 | ArduPilot | `ARK_FPV` ([hwdef](https://github.com/ArduPilot/ardupilot/tree/master/libraries/AP_HAL_ChibiOS/hwdef/ARK_FPV)) |
 | Betaflight | `ARK_FPV` |
 
 ## PX4
 
+### Builds
+
+The ARK FPV ships with `ark_fpv_default`. From PX4 v1.18.0 that build supports multicopters only, and fixed-wing and VTOL vehicles have builds of their own.
+
+| Vehicle | Build |
+|---------|-------|
+| Multicopter | `ark_fpv_default` |
+| Fixed-wing | `ark_fpv_fw` |
+| VTOL | `ark_fpv_vtol` |
+| Rover | `ark_fpv_rover` |
+
+{% hint style="warning" %}
+Flash `ark_fpv_fw` on a fixed-wing vehicle and `ark_fpv_vtol` on a VTOL when you update to v1.18.0 or later. `ark_fpv_default` no longer has the controllers they fly with.
+{% endhint %}
+
+The fixed-wing and VTOL builds leave out the `listener` and `sd_bench` commands to fit in flash. The VTOL build also leaves out `bsondump`, `i2cdetect` and the PCA9685 PWM driver.
+
 ### Flashing Firmware
 
-Firmware can be flashed over USB C using [QGroundControl](https://qgroundcontrol.com/).
+Firmware can be flashed over USB C using [QGroundControl](https://qgroundcontrol.com/), which installs `ark_fpv_default`.
+
+To flash another build:
+
+1. Download its `.px4` file from the [PX4 release](https://github.com/PX4/PX4-Autopilot/releases).
+2. In QGroundControl's **Firmware Setup**, select **PX4 Pro** and check **Advanced settings**.
+3. Choose **Custom firmware file...** from the version list, select the file and press **Ok**.
 
 ### Building Firmware
 
@@ -27,6 +50,8 @@ and optionally upload
 ```
 make ark_fpv_default upload
 ```
+
+For another vehicle, replace `ark_fpv_default` with its build.
 
 ## ArduPilot
 
