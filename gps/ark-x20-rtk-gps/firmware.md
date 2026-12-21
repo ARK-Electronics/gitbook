@@ -90,6 +90,7 @@ These apply to the PX4 DroneCAN firmware. Set them on the GPS node, then reboot 
 | `GPS_UBX_BAUD2` | 230400 | X20P UART2 baudrate |
 | `GPS_UBX_RATE` | 0 | Navigation rate in Hz, up to 25. `0` selects it automatically: 5 Hz in the moving baseline modes on node firmware 1.18 and later |
 | `GPS_1_GNSS` | 47 | Constellations, see [Constellations](#constellations) |
+| `GPS_UBX_JAM_DET` | 1 | Sensitivity of the receiver's jamming detection. `1` is more sensitive and raises more false alarms, `0` is less sensitive |
 | `SYS_BL_UPDATE` | 0 | Set to `1` to rewrite the CAN bootloader from the running firmware |
 
 {% hint style="warning" %}
