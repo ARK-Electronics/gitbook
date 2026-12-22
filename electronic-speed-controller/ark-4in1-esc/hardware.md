@@ -10,7 +10,7 @@
 | Current per motor | 50 A continuous, 75 A burst. CONS: MR30 connector limit 30 A continuous, 40 A burst. See [Current Rating](#current-rating) |
 | Bulk capacitance | 450 µF, see [Capacitance](#capacitance) |
 | Current sensor | Onboard, one shunt shared by all four channels |
-| Input protocols | DShot (300, 600) with bidirectional DShot and KISS serial telemetry; PWM |
+| Input protocols | DShot (300, 600) with bidirectional DShot, [Extended DShot Telemetry](#extended-dshot-telemetry) (EDT) and KISS serial telemetry; PWM |
 | Connectors | 8-pin JST-SH flight controller, 10-pin JST-SH debug. CONS: MR30 motor connectors, M2.5 threaded battery standoffs |
 | [Operating temperature](../../knowledge-base/temperature-ratings.md) | −25 °C to +85 °C |
 | Storage temperature | −25 °C to +85 °C |
@@ -54,6 +54,12 @@
 | 10 | GND | GND |
 
 Each SWDIO/SWDCLK pair reaches one channel's MCU. See [Flash Bootloader](firmware/flash-bootloader.md) for ST-LINK wiring.
+
+## Extended DShot Telemetry
+
+Extended DShot Telemetry (EDT) adds temperature, voltage and current to the RPM that bidirectional DShot returns on the motor signal wires. All four channels report temperature and voltage. Motor 1's channel reports the current for the whole board, and the other three read 0 A.
+
+EDT is off until the flight controller turns it on. On PX4 v1.18 and later, select a bidirectional DShot protocol for the motor outputs, set `DSHOT_BIDIR_EDT` to 1 and reboot. See [Extended DShot Telemetry](https://docs.px4.io/main/en/peripherals/dshot#extended-dshot-telemetry-edt) in the PX4 docs.
 
 ## Current Rating
 
