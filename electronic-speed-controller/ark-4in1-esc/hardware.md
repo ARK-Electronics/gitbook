@@ -57,7 +57,7 @@ Each SWDIO/SWDCLK pair reaches one channel's MCU. See [Flash Bootloader](firmwar
 
 ## Extended DShot Telemetry
 
-Extended DShot Telemetry (EDT) adds temperature, voltage and current to the RPM that bidirectional DShot returns on the motor signal wires. All four channels report temperature and voltage. Motor 1's channel reports the current for the whole board, and the other three read 0 A.
+Extended DShot Telemetry (EDT) sends temperature, voltage and current alongside RPM over bidirectional DShot. All four channels report temperature and voltage. Motor 1's channel reports the current for the whole board, and the other three read 0 A.
 
 EDT is off until the flight controller turns it on. On PX4 v1.18 and later, select a bidirectional DShot protocol for the motor outputs, set `DSHOT_BIDIR_EDT` to 1 and reboot. See [Extended DShot Telemetry](https://docs.px4.io/main/en/peripherals/dshot#extended-dshot-telemetry-edt) in the PX4 docs.
 
