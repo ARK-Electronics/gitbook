@@ -6,11 +6,11 @@
 
 The web UI is served at `http://<hostname>.local` (or the device's IP) — `jetson.local`, `just-a-pi.local`, `pi6x.local`. Its pages:
 
-- **System**: hardware and resource info, hostname
+- **System**: hardware and resource info, hostname, reboot
 - **Autopilot**: status, firmware update, reset
 - **Connections**: WiFi, Ethernet and LTE, data usage
 - **Services**: start/stop, autostart, logs, config editing
-- **Video**: live camera stream
+- **Video**: live camera stream, camera selection
 - **Logs**: flight log download and upload to Flight Review
 - [**ARK32**](ark32.md): configure and flash the ESCs through the flight controller
 
@@ -51,6 +51,6 @@ cd ARK-OS
 sudo ./packaging/install_ark_os.sh --ark-os-version=X.Y.Z
 ```
 
-{% hint style="warning" %}
-Upgrading resets the service configuration under `/etc/ark-os/` to packaged defaults — reconfigure via the web UI afterward.
-{% endhint %}
+Upgrading keeps your settings in `/etc/ark-os/`. It adds new options with their defaults and drops options the new version no longer has.
+
+`dpkg -l 'ark-os-*'` shows the installed version.
