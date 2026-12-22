@@ -15,7 +15,9 @@ See [cameras.md](https://github.com/ARK-Electronics/ark_jetson_kernel/blob/main/
 
 ## Switching Overlays
 
-List the overlays available on your Jetson:
+On the [ARK-UI](http://jetson.local) **Video** page, pick an overlay under the video, click **Apply**, then **Reboot**. This needs [ARK-OS 1.6.0 or later](../../../ark-os/README.md#installing-and-updating-ark-os).
+
+From the command line, list the overlays available on your Jetson:
 
 ```bash
 sudo /opt/nvidia/jetson-io/config-by-hardware.py -l
